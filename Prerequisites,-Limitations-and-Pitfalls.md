@@ -24,11 +24,11 @@ The build is controlled by [Apache Ant](http://ant.apache.org/); if you
 want to change and compile the source files yourself or if you want to
 build the last recently committed sources then you will have to install
 the Java 23 SDK.
-[Apache Ant 1.10.15](https://ant.apache.org/bindownload.cgi) is element of
-this repository. The proper call of Ant is pre-configured in some
-PowerShell scripts in folder
-[build](https://github.com/PeterVranken/comFramework/blob/main/build). Before you
-can begin, you will need to modify one basic PowerShell script,
+[Apache Ant 1.10.15](https://github.com/PeterVranken/comFramework/tree/main/build/apache-ant-1.10.15)
+is element of this repository. The proper call of Ant is pre-configured in
+some PowerShell scripts in folder
+[build](https://github.com/PeterVranken/comFramework/blob/main/build).
+Before you can begin, you will need to modify one basic PowerShell script,
 [*setEnv.ps1*](https://github.com/PeterVranken/comFramework/tree/main/build/setEnv.ps1),
 which prepares the environment, such that the other scripts will be able
 to locate the required build tools, mainly the Java compiler.
@@ -90,7 +90,7 @@ however available and simple enough.)
 Rendering of unknown text contents can fail because of inappropriate
 representation of special characters in the generated output; obviously
 the generation of HTML will fail if some text fragments containing the
-characters < or > are inserted just like that.
+characters &lt; or &gt; are inserted just like that.
 
 Inserting unknown text fragments will barely happen when writing your
 templates as most text output is literal text from the template or
@@ -98,11 +98,11 @@ rendered Java objects of the numeric simple types. Even if Java String
 objects are rendered there's mostly no risk as most String objects hold
 hazard-free symbol names (the names of buses, frames, signals, etc.).
 Besides that, Java String objects are potentially dangerous. In particular
-the description strings (*<bus.desc>*, *<frame.desc>*, *<signal.desc>*,
-etc.), which contain the comment text from the network database files need
-care. The unit of a signal would be another example (*<signal.unit>*)
-where the text contents is undetermined as directly taken from the network
-database.
+the description strings (*&lt;bus.desc&gt;*, *&lt;frame.desc&gt;*,
+*&lt;signal.desc&gt;*, etc.), which contain the comment text from the
+network database files need care. The unit of a signal would be another
+example (*&lt;signal.unit&gt;*) where the text contents is undetermined as
+directly taken from the network database.
 
 All of these strings have already been filtered for many potentially
 dangerous characters at parsing time. These characters have been replaced
@@ -110,10 +110,11 @@ by the safe dot character (.). (Which means that the comments from the
 database files will be somewhat garbled in each kind of generated output.)
 This filtering should enable safe rendering of the text as C string in
 double quotes or as Octave string in single quotes. XML and HTML
-generation are still endangered as the characters < and > aren't filtered
-out. StringTemplate V4 offers a better solution: String attributes can be
-rendered using "XML encoding", place e.g. *<signal.unit; format="xml-encode">*
-into your templates for either XML or HTML output.
+generation are still endangered as the characters &lt; and &gt; aren't
+filtered out. StringTemplate V4 offers a better solution: String
+attributes can be rendered using "XML encoding", place , e.g.,
+*&lt;signal.unit; format="xml-encode"&gt;* into your templates for either
+XML or HTML output.
 
 # Text versus data typed objects 
 
@@ -123,21 +124,23 @@ template returns simple text. This ambivalence can lead to unexpected
 template behavior. A few examples:
 
 1) Most of the objects in the data model can be rendered as expected by
-using themselves as a StringTemplate expression. The name of a PDU can
-e.g. be got by simply writing *<pdu>*. Sometimes it's needed to have the
-name in all upper case characters and one could tend to write
-*<pdu; format="upper">*. Unfortunately, this fails; the output won't
+using themselves as a StringTemplate expression. The name of a PDU can,
+e.g., be got by simply writing *&lt;pdu&gt;*. Sometimes it's needed to
+have the name in all upper case characters and one could tend to write
+*&lt;pdu; format="upper"&gt;*. Unfortunately, this fails; the output won't
 change. The reason is that *format* can be applied only to objects of type
 *String*. *pdu* is the Java object of type *Pdu* in the data model and not
 a *String*. Since the Java class has a well-defined cast operator towards
 Java *String* it can be used just like that for rendering. The upper-case
 problem can be solved by explicitly using *Pdu*'s field *name*, which is
-of Java class *String*; *<pdu.name; format="upper">* behaves as expected.
+of Java class *String*; *&lt;pdu.name; format="upper"&gt;* behaves as
+expected.
 
 Similar for (numeric) attributes: They can be rendered just like that but
 if a specific printf-like number format is requested then one has to refer
-to their field *n*, like *<pdu.attribMap.cycleTime.n; format="0x%04x">* as
-opposed to simply saying *<pdu.attribMap.cycleTime>*.
+to their field *n*, like *&lt;pdu.attribMap.cycleTime.n;
+format="0x%04x"&gt;* as opposed to simply saying
+*&lt;pdu.attribMap.cycleTime&gt;*.
 
 2) The query of an enumeration attribute yields a Boolean result, which
 can be used inside an if clause:

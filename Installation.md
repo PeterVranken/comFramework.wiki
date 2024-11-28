@@ -10,9 +10,11 @@ The downloaded comFramework archive contains:
 
 -   The source files of the CAN interface engine for integration
     in target projects.
+-   A couple of sample integrations of the CAN interface.
 -   The Java applications, that implement the two code generators, which
     support the interface design.
--   A couple of sample integrations.
+-   Many code generators samples, that demonstrate how to write useful
+    code generation templates.
 
 The source files of the CAN interface don't need any installation (with
 the trivial exception of a text editor to open and read them).
@@ -40,8 +42,8 @@ further investigation or debugging then GCC needs to be installed. 32 and
 64 Bit versions are supported but only a few versions of GCC have been
 tested; see
 [whichCCompilerToUse.html](https://petervranken.github.io/comFramework/canInterface/sampleIntegrations/winTestMT/whichCCompilerToUse.html)
-for details; the file can be found locally as
-*comFramework/canInterface/sampleIntegrations/winTestMT/whichCCompilerToUse.adoc*.
+for details. The file can be found locally as
+*comFramework/canInterface/sampleIntegrations/winTestMT/whichCCompilerToUse.html*.
 
 Compilation of the Windows samples has been done under Windows 7 and 10.
 The code is free of specific operating system calls and only uses
