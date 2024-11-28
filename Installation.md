@@ -6,13 +6,13 @@ comFramework is distributed as a ZIP archive. The initial installation
 step is unzipping the contents to a directory of your choice. The
 directory should grant read and write access to all users.
 
-The downloaded comFramework archive contains
+The downloaded comFramework archive contains:
 
--   the source files of the CAN interface engine for integration
-    in target projects,
--   the Java applications, that implement the two code generators, which
-    support the interface design,
--   and three sample integrations.
+-   The source files of the CAN interface engine for integration
+    in target projects.
+-   The Java applications, that implement the two code generators, which
+    support the interface design.
+-   A couple of sample integrations.
 
 The source files of the CAN interface don't need any installation (with
 the trivial exception of a text editor to open and read them).
@@ -22,7 +22,7 @@ a Java runtime environment, 1.8 or higher, to set an environment variable
 and optionally to extend the system's search path.
 
 excelExporter, the auxiliary code generator is not essential but useful.
-Its installation means to provide a Java runtime environment, 1.7 or
+Its installation means to provide a Java runtime environment, 1.8 or
 higher, to set an environment variable and optionally to extend the
 system's search path.
 
@@ -38,7 +38,10 @@ and see how it behaves. An installation of Arduino 1.8.19 is required.
 If the Windows examples should be needed as running applications for
 further investigation or debugging then GCC needs to be installed. 32 and
 64 Bit versions are supported but only a few versions of GCC have been
-tested; see [whichCCompilerToUse.adoc](https://petervranken.github.io/comFramework/canInterface/sampleIntegrations/winTestMT/whichCCompilerToUse.html) for details.
+tested; see
+[whichCCompilerToUse.html](https://petervranken.github.io/comFramework/canInterface/sampleIntegrations/winTestMT/whichCCompilerToUse.html)
+for details; the file can be found locally as
+*comFramework/canInterface/sampleIntegrations/winTestMT/whichCCompilerToUse.adoc*.
 
 Compilation of the Windows samples has been done under Windows 7 and 10.
 The code is free of specific operating system calls and only uses
@@ -79,7 +82,7 @@ startup scripting of your project, which makes use of comFramework.
 
 The installation of the main code generator is described in detail in file
 [installation.html](https://petervranken.github.io/comFramework/codeGenerator/doc/installation.html); the file can be found locally as
-comFramework/codeGenerator/doc/installation.html.
+*comFramework/codeGenerator/doc/installation.html*.
 
 Please refer to the files readMe.txt in the root directory of any of the
 samples, which come along with the code generator for more details on how
@@ -89,7 +92,7 @@ to run the code generator.
 
 The installation of the auxiliary code generator excelExporter is
 described in detail in file [installation.html](https://petervranken.github.io/comFramework/excelExporter/doc/installation.html); the file can be found locally as
-comFramework/excelExporter/doc/installation.html.
+*comFramework/excelExporter/doc/installation.html*.
 
 Please refer to the files readMe.txt in the root directory of any of the
 samples, which come along with excelExporter for more details on how to
@@ -99,7 +102,8 @@ run excelExporter.
 
 Arduino 1.8.19 needs to be installed for compilation of the samples and even
 for upload of the pre-compiled binaries. (The GCC avr tools are taken from the
-Arduino installation.) Please refer to <http://www.arduino.cc/>.
+Arduino installation.) Please refer to <http://www.arduino.cc/> (visited
+November 2024).
 
 Caution: Do not install the elder revision Arduino 1.6.5: This package did
 not contain all required GCC avr tools.
@@ -120,13 +124,14 @@ directories comFramework/canInterface/sampleIntegrations/arduinoSampleIntegratio
 or comFramework/canInterface/sampleIntegrations/arduinoSampleIntegrationEmbeddedCoder
 of the Arduino samples and type:
 
+    make help
     make -s clean
     make -s build
 
 to rebuild the sample (which includes the generation of the network database
-dependent C code of the CAN interface). Try "make help", too.
+dependent C code of the CAN interface).
 
-Please refer to file readMe.md in the root of the Arduino samples for
+Please refer to file *readMe.md* in the root of the Arduino samples for
 further details.
 
 # Windows sample integrations
@@ -153,11 +158,12 @@ directory comFramework/canInterface/sampleIntegrations/winSampleIntegration
 or comFramework/canInterface/sampleIntegrations/winTestMT of the Windows
 sample integrations and type:
 
+    make help
     make -s clean
     make -s build
 
 to rebuild the samples (which includes the generation of the network
-database dependent C code of the CAN interface). Try make help, too.
+database dependent C code of the CAN interface).
 
-Please refer to files readMe.md in the root of the Windows samples for
+Please refer to files *readMe.md* in the root of the Windows samples for
 further details.
