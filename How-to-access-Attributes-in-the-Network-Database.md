@@ -75,7 +75,7 @@ Milli seconds) and is thus dependent on the attribute definition in the
 given environment.
 
 In general, templates, which evaluate attributes will never be general,
-i.e. independent of the environment the code generator is used in.
+i.e., independent of the environment the code generator is used in.
 Although there are conventions on the use of attributes like
 *GenMsgSendTime* for the send period in Milli seconds this can never be
 guaranteed and a template will fail if the actual network database uses
@@ -84,7 +84,7 @@ configurable templates. *&lt;frame.attribMap.sendPeriod&gt;* could be replaced
 by *&lt;frame.attribMap.(sendPeriodAttribName)&gt;*, where *sendPeriodAttribName*
 is a string attribute set as user option on the command line, or by
 *&lt;frame.attribMap.(sendPeriodAttribName())&gt;*, where *sendPeriodAttribName*
-is a trivial sub-template in a configuration template group file, e.g.
+is a trivial sub-template in a configuration template group file, e.g.,
 
 ~~~~~~~~~~
 sendPeriodAttribName() ::= "GenMsgSendTime";
@@ -173,10 +173,49 @@ has a list of related *Bus* objects.
 
 Concerning attribute handling, this is beneficial only if the different
 databases share the same convention for defining attributes or if there
-are only minor deviations. Different name but same meaning could e.g. be
-tackled with the construct *&lt;netObj.attribMap.(attribName())&gt;*, where
-*attribName()* could be a sub-template, which uses *&lt;bus.name&gt;* to lookup
-the bus specific attribute name in a StringTemplate V4 map object.
+are only minor deviations. Different name but same meaning could, e.g., be
+tackled with the construct *&lt;netObj.attribMap.(attribName())&gt;*,
+where *attribName()* could be a sub-template, which uses
+*&lt;bus.name&gt;* to lookup the bus specific attribute name in a
+StringTemplate V4 map object:
+
+~~~~~~~~~~~~~~~~
+// Provide the differing, bus-sepcific name of the same attribute.
+attribNameSendModeMap ::= 
+  [ "BUS_A": "msgSendMode"
+  , "BUS_B": "GenMsgSendType"
+  , "BUS_C": "GenMsgSendType"
+  , default: {<info.error.("Attribute name not defined for this bus. Check your template code")>}
+  ]
+  
+// Returns bus specific name of the attribute that indicates the message
+// send mode.
+//   Note, the bus name is read by attribute scoping. "bus" needs to be in
+// scope.
+attribNameSendMode() ::= "<attribNameSendModeMap.(bus.name)>"
+
+<if(frame.attribMap.(attribNameSendMode()).is.regular)>
+  // <frame.name> is a regularly sent frame.
+  // ... Put your C code generation to handle regular frames here
+<elseif(frame.attribMap.(attribNameSendMode()).is.eventTriggered)>
+  // <frame.name> is an event triggered frame.
+  // ... Put your C code generation to handle event triggered frames here
+<else>
+  #error Unexpected type of frame found for <frame.name>. Please, double <\\>
+  check your network database file <bus.networkFile>
+<endif>
+~~~~~~~~~~~~~~~~
+
+If even the enumerations are differently defined, i.e., they may specify
+the basically same send modes using differently named enumeration values,
+then the same concept can to be applied to equlize them: *is* is itself a
+map and the queried value can in turn become an expression like this:
+
+~~~~~~~~~~~~~~~~
+<if(frame.attribMap.(attribNameSendMode()).is.(enumSendModeRegular()))>
+  // <frame.name> is a regularly sent frame.
+(..)
+~~~~~~~~~~~~~~~~
 
 # Typical code architecture
 
