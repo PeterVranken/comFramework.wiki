@@ -62,7 +62,7 @@ FRAME_PERIOD_<bus.name>_<frame.name>_<frame.id> <frame.attribMap.sendPeriod><\n>
 >>
 ~~~~~~~~~
 
-The map access is done by the construct *<frame.attribMap.sendPeriod>*. It
+The map access is done by the construct *&lt;frame.attribMap.sendPeriod&gt;*. It
 returns the value of the attribute; in our example the construct will
 expand to an integer number.
 
@@ -80,10 +80,10 @@ Although there are conventions on the use of attributes like
 *GenMsgSendTime* for the send period in Milli seconds this can never be
 guaranteed and a template will fail if the actual network database uses
 deviating conventions. To a certain extend, this can be overcome by
-configurable templates. *<frame.attribMap.sendPeriod>* could be replaced
-by *<frame.attribMap.(sendPeriodAttribName)>*, where *sendPeriodAttribName*
+configurable templates. *&lt;frame.attribMap.sendPeriod&gt;* could be replaced
+by *&lt;frame.attribMap.(sendPeriodAttribName)&gt;*, where *sendPeriodAttribName*
 is a string attribute set as user option on the command line, or by
-*<frame.attribMap.(sendPeriodAttribName())>*, where *sendPeriodAttribName*
+*&lt;frame.attribMap.(sendPeriodAttribName())&gt;*, where *sendPeriodAttribName*
 is a trivial sub-template in a configuration template group file, e.g.
 
 ~~~~~~~~~~
@@ -111,7 +111,7 @@ sendPeriod not found or of bad kind
 
 # Accessing the value of an attribute
 
-The template construct *<netObj.attribMap.myAttribute>* retrieves the
+The template construct *&lt;netObj.attribMap.myAttribute&gt;* retrieves the
 attribute *myAttribute* of network object *netObj*. The expression
 actually retrieves the Java object of the data model that describes the
 attribute. StringTemplate V4 renders this object via its method
@@ -121,7 +121,7 @@ The implementation of method *toString* returns a textual representation
 of the value of a numeric attribute or the text of a string attribute or
 the value's name for an enumeration attribute. However, accessing the
 fields of the Java attribute can give more control to the template;
-*<netObj.attribMap.myAttribute.n; format="%.2f">* would for example
+*&lt;netObj.attribMap.myAttribute.n; format="%.2f"&gt;* would for example
 retrieve the value of a floating point attribute as a Java Double, which
 permits to use the numeric renderer of StringTemplate V4 to exactly
 specify how the numeric value is represented as text.
@@ -134,7 +134,7 @@ of a frame could state whether we have a regular, strictly periodic
 transmission or an event triggered, happening only on data change. The
 code generator can handle these kinds of different behavior by querying
 the attribute. StringTemplate V4 is limited to the query of Booleans with
-its *<if(bool)>* construct. This is why enumeration attributes have the
+its *&lt;if(bool)&gt;* construct. This is why enumeration attributes have the
 map *is* as additional member. This map has a single key, value pair. The
 key is the enumeration value name of the actual value of the attribute.
 The value in the map is a Boolean true. If the StringTemplate V4 template
@@ -174,8 +174,8 @@ has a list of related *Bus* objects.
 Concerning attribute handling, this is beneficial only if the different
 databases share the same convention for defining attributes or if there
 are only minor deviations. Different name but same meaning could e.g. be
-tackled with the construct *<netObj.attribMap.(attribName())>*, where
-*attribName()* could be a sub-template, which uses *<bus.name>* to lookup
+tackled with the construct *&lt;netObj.attribMap.(attribName())&gt;*, where
+*attribName()* could be a sub-template, which uses *&lt;bus.name&gt;* to lookup
 the bus specific attribute name in a StringTemplate V4 map object.
 
 # Typical code architecture

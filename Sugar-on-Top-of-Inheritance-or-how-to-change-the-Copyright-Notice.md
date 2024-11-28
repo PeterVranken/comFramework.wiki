@@ -4,10 +4,10 @@ This is about customizing library templates from the comFramework code
 generator distribution. The distributed StringTemplate template files are
 separated into two groups:
 
-- In the folders *templates* you will find application (i.e. sample)
-  related templates
+- In the folders *templates* you will find application (i.e., sample)
+  related templates.
 - In the folders *templates/lib* you will find application independent,
-  general purpose library templates
+  general purpose library templates.
 
 The former category can be considered sample code and a starting point
 for your own code generation application. You are encouraged to copy them
@@ -18,7 +18,8 @@ basic, project or application independent functionality (which the former
 evidently build on). You may copy them into the aimed code context or you
 may keep them at a central, shared location (and adjust the Java class
 path so that they can be found there) and reference them from all your
-code generation applications. Regardless, you should not modify them.
+code generation applications. Regardless, you should better not modify
+them.
 
 However, even without breaking this concept it is possible to customize
 the library files in an application dependent fashion. This is what
@@ -54,4 +55,5 @@ copyright() ::= <<
 Another example is the list of *#include*'s in the heading part of the
 generated module. It can be set according to the application demands in
 the same fashion. The module template *mod.stg* uses more overridable
-regions for typedefs, global data definitions, etc.
+regions for defines, typedefs, global data definitions, function
+prototypes, etc.
