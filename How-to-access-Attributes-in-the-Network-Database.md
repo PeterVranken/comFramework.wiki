@@ -1,10 +1,6 @@
-# How to access attributes in the network database?
+!-- How to access attributes in the network database? -->
 
-Table of contents
-
-[TOC]
-
-## Definition of attributes in CAN databases
+# Definition of attributes in CAN databases
 
 Attributes in a CAN database consists of two parts, the definition and the
 actual value.
@@ -36,7 +32,7 @@ of attribute value; most of them will be set by default but some might
 have individual values.
 
 
-## Attribute definitions in the code generator's data model
+# Attribute definitions in the code generator's data model
 
 In the code generator's data model the attribute definitions are collected
 in the map *Bus.attribDefMap*, which is owned by the Bus object (as this
@@ -49,7 +45,7 @@ generate tables of min and max values or lists of *#define*s with all an
 enumeration's named values, etc.
 
 
-## Attribute value in the code generator's data model
+# Attribute value in the code generator's data model
 
 The individual values are stored in the base class *NetObject* of *Bus*, *Node*,
 *Frame*, *Pdu* and *Signal*. Here, you find the map *NetObject.attribMap*,
@@ -71,7 +67,7 @@ returns the value of the attribute; in our example the construct will
 expand to an integer number.
 
 
-## Writing safe templates
+# Writing safe templates
 
 The example before assumes that the network database file knows the
 attribute *sendPeriod*, which indicates the send period time (typically in
@@ -113,7 +109,7 @@ sendPeriod not found or of bad kind
 ~~~~~~~~~~~
 
 
-## Accessing the value of an attribute
+# Accessing the value of an attribute
 
 The template construct *<netObj.attribMap.myAttribute>* retrieves the
 attribute *myAttribute* of network object *netObj*. The expression
@@ -130,7 +126,7 @@ retrieve the value of a floating point attribute as a Java Double, which
 permits to use the numeric renderer of StringTemplate V4 to exactly
 specify how the numeric value is represented as text.
 
-### Enumerations
+## Enumerations
 
 Many attributes are enumerations. These attributes will often be used in
 conjunction with conditional code generation. As an example, the send type
@@ -166,7 +162,7 @@ of frames:
 ~~~~~~~~~~~~~~~~
 
 
-## Merging different network databases
+# Merging different network databases
 
 If your network node is connected to more than a single CAN bus you will
 probably generate code for all buses. This can of course be done in
@@ -182,7 +178,7 @@ tackled with the construct *<netObj.attribMap.(attribName())>*, where
 *attribName()* could be a sub-template, which uses *<bus.name>* to lookup
 the bus specific attribute name in a StringTemplate V4 map object.
 
-## Typical code architecture
+# Typical code architecture
 
 A typical code pattern for generated C code, particularly in the context
 of attribute evaluation, is the initialized data structure. This pattern

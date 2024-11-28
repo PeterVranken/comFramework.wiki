@@ -1,4 +1,4 @@
-# Sugar on top of Inheritance or how to change the copyright notice 
+<!-- Sugar on top of Inheritance or how to change the copyright notice -->
 
 This is about customizing library templates from the comFramework code
 generator distribution. The distributed StringTemplate template files are

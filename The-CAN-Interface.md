@@ -1,5 +1,3 @@
-# The CAN Interface
-
 This open source project proposes a CAN interface for embedded
 applications. Although it meets a lot of demands of real applications,
 it's still considered a suggestion only; at many points it can be tailored
@@ -17,7 +15,7 @@ offers not only the signal values but also a detailed transmission status,
 including bus status, timeout information and sequence counter and
 checksum validation results.
 
-## Concept
+# Concept
 
 The basic concept of the CAN interface is the dispatcher engine. It has a
 number of event ports and it delivers all arriving events to the dedicated
@@ -143,7 +141,7 @@ the concept. They won't be usable out of the box in any other environment
 but they will be a good starting point for customizing the offered
 solution to the needs of that environment.
 
-## What is sample code, what is intended production code, what to reuse
+# What is sample code, what is intended production code, what to reuse
 
 The main folder *canInterface* is split into the following components, found
 as sub-folders:
@@ -219,7 +217,7 @@ sample integration can be reused as starting point for your project.
 Particularly the code generation templates will be an asset.
 
 
-### The files of the Windows sample integration
+## The files of the Windows sample integration
 
 The source code of the this sample is separated in the following folders:
 
@@ -282,7 +280,7 @@ The source code of the this sample is separated in the following folders:
   GCC specific issues are tackled. Just needed to make the code compilable
 
 
-### The files of the Arduino sample integrations
+## The files of the Arduino sample integrations
 
 The Arduino sample integrations barely differ from the Windows
 integration. The main difference is that they are the better test case in
@@ -303,13 +301,13 @@ The Embedded Coder variant of the Arduino sample implements the APSW as a
 Simulink model. The Embedded Coder generates C code, which directly
 interfaces with the CAN interface.
 
-### The files of the Windows sample *winTestMT*
+## The files of the Windows sample *winTestMT*
 
 The files of this sample are explained in the [readme](https://petervranken.github.io/comFramework/canInterface/sampleIntegrations/winTestMT/readMe.html) of the application.
 
-## Code architecture
+# Code architecture
 
-### The architecture chosen for most of the sample integrations
+## The architecture chosen for most of the sample integrations
 
 The Arduino samples and sample *winSampleIntegration* let the code generator
 produce individual handler functions for all the messages. Each message is
@@ -343,7 +341,7 @@ structs plus related pointer and address operations as in C but left to
 the template expansion procedures.
 
 
-### A more common architecture
+## A more common architecture
 
 A more typical architecture would have only a single instance of the
 handler code. The only handler would be made reentrant and it would
@@ -390,9 +388,9 @@ registers the messages with the appropriate handler. New templates for the
 generation of the data table will have to be written from scratch. The
 effort for this is little.
 
-### More alternatives
+## More alternatives
 
-#### Additional transmission patterns
+### Additional transmission patterns
 
 If the specification of the network databases introduces more transmission
 pattern then the templates will need according modification. One could
@@ -401,7 +399,7 @@ times for sake of redundancy) or sending on demand (by invocation of a
 dedicated trigger function), etc. Most of this will be straightforward
 refinement of the existing template code.
 
-#### Not using the dispatcher concept
+### Not using the dispatcher concept
 
 Particularly for small systems (Arduino!) it's not necessarily the best
 choice to integrate the dispatcher engine code. A shared buffer and simple
@@ -415,7 +413,7 @@ needed shared buffers, the pack and unpack functions and the API. The API
 can be modelled as global data structures as in our sample integrations or
 as functional API.
 
-### Data table based pack/unpack functions
+## Data table based pack/unpack functions
 
 The trade-off between ROM consumption and CPU load can be shifted further
 in the direction of less ROM and higher execution time by not generating
@@ -432,7 +430,7 @@ signal index as input arguments. The code generator would generate
 meaningful enumerations for message and signal indexes or it would hide all
 of this in signal related preprocessor macros.
 
-## Support of model based design
+# Support of model based design
 
 If the application code is made with a graphical data flow model based
 system like MathWorks Simulink (with dSPACE TargetLink or MathWorks
@@ -449,7 +447,7 @@ makefile based compilation script then even a low budget platform like
 Arduino can get much of the characteristics of a rapid prototyping
 system.
 
-## Multi-tasking
+# Multi-tasking
 
 A dispatcher system owns a number of dispatcher engines. Each engine
 registers the events it's going to process and it owns these events. The
@@ -503,7 +501,7 @@ If these prerequisites are fulfilled then the complete event processing
 code can be designed and implemented race condition free and data
 integrity is granted.
 
-## Memory management concept
+# Memory management concept
 
 The objects of the CAN interface are allocated in one or more memory
 pools. For good reasons, dynamic memory management is unwanted in embedded
@@ -577,13 +575,13 @@ the initialization phase but at run-time no single byte will be allocated
 in the pool any more. The diagnostic API can be safely queried for the
 total memory consumption already at the end of the code initialization.
 
-### Machine alignment
+## Machine alignment
 
 The implementation of the memory pool depends on the common machine
 alignment. This has to be configured at compile time in the configuration
 header file of the CAN interface.
 
-### Memory protected or managed platforms
+## Memory protected or managed platforms
 
 The constructors of the different objects ask for a memory pool to use. In
 a simple system one would typically create one large pool object and use
@@ -613,7 +611,7 @@ impossible to run two dispatchers from the same system in different
 processes or from different cores. (And because of cache behavior also
 not from different cores in a not memory protected system.)
 
-### Critical section code needed?
+## Critical section code needed?
 
 All dispatcher engines of a system share the same memory pool. If dynamic
 timer creation and deletion is used -- opposed to our recommendation, see
@@ -630,14 +628,14 @@ code is done via a publicly defined interface and the integrating code
 needs to provide an implementation of that interface, which is useful on
 the targeted platform.
 
-### Implementation of new memory pools
+## Implementation of new memory pools
 
 A memory pool implements a given public interface, and so it's straight
 forward to implement other, dedicated pools if the given platform's
 particularities would for some reason not allow to use the before
 described implementation from the distribution.
 
-## Error handling concept
+# Error handling concept
 
 The error handling concept makes the distinction between run-time problems
 and implementation/compile-time problems. The former are handled by return
@@ -672,7 +670,7 @@ concept) then this test phase could even be quite short; nearly all of
 these errors and surely the memory allocation errors would be reported
 immediately in the system initialization phase.
 
-## Use of dispatcher engine for application purpose
+# Use of dispatcher engine for application purpose
 
 Nobody cares what to use callbacks and timers for. If our samples use them
 to implement timeout recognition for inbound CAN messages and send time patterns
@@ -699,7 +697,7 @@ devices. All of this running in a single-threaded, RTOS free platform can
 become a cheap, easy, less error-prone (entirely race-condition free) and
 sufficient solution particularly on small platforms.
 
-## Optimizations
+# Optimizations
 
 The code of the dispatcher engine as it is today is not particularly
 intended for small systems; the chosen data structure support fast
@@ -746,7 +744,7 @@ Saving ROM on cost of execution speed and maintainability can be achieved
 by alternative designs of the callback code, this has been discussed
 above.
 
-## Doxygen interface documentation
+# Doxygen interface documentation
 
 The CAN interface engine is a C implementation. The implementation is
 Doxygen documented. The Doxygen pages are most useful, when implementing

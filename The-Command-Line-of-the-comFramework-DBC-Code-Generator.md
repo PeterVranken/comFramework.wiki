@@ -1,10 +1,10 @@
-# The command line of the comFramework DBC code generator 
+<!-- The command line of the comFramework DBC code generator -->
 
-## Version 
+# Version 
 
 This overview has been generated for `codeGenerator` version 1.8.1.210.
 
-## Command line interface of `codeGenerator` 
+# Command line interface of `codeGenerator` 
 
 The code generator's command line arguments mainly relate to logging and
 in- and output files. How the output files look like is mainly a matter of
@@ -51,7 +51,7 @@ The usage of the tool is explained in the built-in help text. Get an
 up-to-date overview for your revision of the code generator with command
 line option `--help`.
 
-### Logging 
+## Logging 
 
 The Apache log4j logging engine is integrated into the application. A
 reasonable configuration of the logger is available by default. Some
@@ -80,7 +80,7 @@ engine can be accessed and configured to a very limitted extend only:
     for more. Must be given in the global context only. Optional, default
     is false
 
-### The global network context 
+## The global network context 
 
 The data model of the code generator knows a single communication network.
 Consequently, the network related settings don't require an own,
@@ -111,7 +111,7 @@ the global context is left forever once another context is opened.
     database of that bus uses a deviating name for the same node. These
     variants of the name won't show up in the data model
 
-### The CAN bus context 
+## The CAN bus context 
 
 The CAN bus context specifies bus related options, the name of the
 network database file in the first place. A network database can be
@@ -222,7 +222,7 @@ frames would be ignored.
       Optional, by default the regular expression is identical to the
     `special-signal-name`
 
-### The user options context 
+## The user options context 
 
 -   `-op`, `--user-option-name`: The name of a user option, which is put
     into the data model and this way passed into the StringTemplate V4
@@ -252,7 +252,7 @@ frames would be ignored.
     generation control switches can be passed in by simply putting
     `-op <nameOfSwitch>` on the command line
 
-### The output file context 
+## The output file context 
 
 -   `-o`, `--output-file-name`: The name of a generated output file. This
     argument opens the context of an output generation block. This block

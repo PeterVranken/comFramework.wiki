@@ -1,8 +1,4 @@
-# Conditional code generation versus generation of conditional code
-
-Table of contents
-
-[TOC]
+<!-- Conditional code generation versus generation of conditional code -->
 
 In most use cases and particularly when working with attributes the code
 generation process will need to behave conditionally on the given data.
@@ -27,7 +23,7 @@ Boolean fields *isReceived* and *isSent*) but it is not directly possible to
 generate another specific behavior for a frame of 10 ms send period as
 for a frame of 100 ms period time.
 
-## Conditional code generation
+# Conditional code generation
 
 The first technique doesn't need to be explained in detail, please look
 into the manual of the StringTemplate V4 engine; it's all based on the
@@ -70,7 +66,7 @@ PDU has a specific special signal. Related handling code can be generated;
 all fields of the *Signal* object can directly be accessed to do so.
 
 
-## Generation of conditional code
+# Generation of conditional code
 
 Where direct (Boolean) decisions are impossible the same code pattern
 needs to be generated unconditionally. However, if appropriate C
@@ -139,7 +135,6 @@ sendFrameAt100ms(678, tmpDataAry, 6);
 #else
 # error Unsupported frame period time 80 encountered. Code extension required
 #endif
-
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The preprocessor condition is always predetermined true for exactly one

@@ -1,4 +1,4 @@
-# CAN Tools in Comparison to the comFramework Code Generator 
+<!-- CAN Tools in Comparison to the comFramework Code Generator -->
 
 The open source community doesn't offer much for automotive software
 development and even CAN network database parsers and related tools are

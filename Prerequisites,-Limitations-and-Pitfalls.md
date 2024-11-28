@@ -1,6 +1,6 @@
-# Prerequisites, Limitations and Pitfalls 
+!-- Prerequisites, Limitations and Pitfalls -->
 
-## Java version 
+# Java version 
 
 The comFramework Code Generator and Excel Exporter have been implemented
 using Java version 23, but the JVM byte code can still be generated for
@@ -33,7 +33,7 @@ can begin, you will need to modify one basic PowerShell script,
 which prepares the environment, such that the other scripts will be able
 to locate the required build tools, mainly the Java compiler.
 
-## Size of StringTemplate V4 templates 
+# Size of StringTemplate V4 templates 
 
 For reasons nobody will ever understand the size of the StringTemplate V4
 templates is limited to 64k. Unfortunately, this is not clearly documented
@@ -85,7 +85,7 @@ scenario it could only generate a fragment of the aimed file, which then
 had to be merged with the rest using alternative techniques. (Which are
 however available and simple enough.)
 
-## Strings: Representation of special characters 
+# Strings: Representation of special characters 
 
 Rendering of unknown text contents can fail because of inappropriate
 representation of special characters in the generated output; obviously
@@ -115,7 +115,7 @@ out. StringTemplate V4 offers a better solution: String attributes can be
 rendered using "XML encoding", place e.g. *<signal.unit; format="xml-encode">*
 into your templates for either XML or HTML output.
 
-## Text versus data typed objects 
+# Text versus data typed objects 
 
 The StringTemplate language has a data type concept and Java objects with
 their classes play an important role, too, but mostly a StringTemplate

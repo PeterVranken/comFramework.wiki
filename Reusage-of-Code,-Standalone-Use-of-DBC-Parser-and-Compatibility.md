@@ -1,6 +1,6 @@
-# Reusage of code, standalone use of DBC parser and compatibility
+<!-- Reusage of code, standalone use of DBC parser and compatibility -->
 
-## Reusing the parser implementation in other Java applications
+# Reusing the parser implementation in other Java applications
 
 *comFramework*'s code generator includes a parser for CAN network
 databases, i.e. files of the DBC format, the typical file name extension
@@ -61,7 +61,7 @@ Summarizing, the following suggestions can be given:
   documentation of required semantic checks
 
 
-## Using the code generator as standalone DBC parser
+# Using the code generator as standalone DBC parser
 
 The code generator can be used as a simple DBC parser. The idea holds for
 interpreted languages only: Let the code generator parse the DBC file and
@@ -76,7 +76,7 @@ a matter of a StringTemplate V4 template of only a few lines. Whenever the
 demands of the application rise you will just have to elaborate your
 template accordingly.
 
-### Example: The code generator as DBC parser for GNU Octave (*_.m_)
+## Example: The code generator as DBC parser for GNU Octave (*_.m_)
 
 In GNU Octave, such a DBC parser can be implemented in a simple *_.m_
 script. The code depends on the environment; the example would be valid
@@ -149,7 +149,7 @@ The implementation of boths files depends on the target environment but
 will be quite similar for Perl, Python, VB, etc.
 
 
-## Compatibility
+# Compatibility
 
 The compatibility of the parser with real existing CAN database *_.dbc_
 files is an important issue. The implementation is based on the

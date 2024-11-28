@@ -1,6 +1,6 @@
-# Installation
+<!-- Installation -->
 
-## Overview
+# Overview
 
 comFramework is distributed as a ZIP archive. The initial installation
 step is unzipping the contents to a directory of your choice. The
@@ -56,7 +56,7 @@ which need the MinGW port of GNU make 3.82 or higher. If you type "make
 --version" in a shell window this revision of make needs to respond. Other
 make derivatives or elder revisions of GNU make won't probably work.
 
-## Java
+# Java
 
 A Java SDK or RTE is not element of this repository but required for build
 or execution, respectively. A Java SDK of version 23 or higher is
@@ -75,7 +75,7 @@ accessible. Either:
 Either of the two may be done globally and persistently or locally in the
 startup scripting of your project, which makes use of comFramework.
 
-## Code generator
+# Code generator
 
 The installation of the main code generator is described in detail in file
 [installation.html](https://petervranken.github.io/comFramework/codeGenerator/doc/installation.html); the file can be found locally as
@@ -85,7 +85,7 @@ Please refer to the files readMe.txt in the root directory of any of the
 samples, which come along with the code generator for more details on how
 to run the code generator.
 
-## excelExporter
+# excelExporter
 
 The installation of the auxiliary code generator excelExporter is
 described in detail in file [installation.html](https://petervranken.github.io/comFramework/excelExporter/doc/installation.html); the file can be found locally as
@@ -95,7 +95,7 @@ Please refer to the files readMe.txt in the root directory of any of the
 samples, which come along with excelExporter for more details on how to
 run excelExporter.
 
-## Arduino sample integrations
+# Arduino sample integrations
 
 Arduino 1.8.19 needs to be installed for compilation of the samples and even
 for upload of the pre-compiled binaries. (The GCC avr tools are taken from the
@@ -129,7 +129,7 @@ dependent C code of the CAN interface). Try "make help", too.
 Please refer to file readMe.md in the root of the Arduino samples for
 further details.
 
-## Windows sample integrations
+# Windows sample integrations
 
 GNU make 3.82 needs to be installed. Under Windows, only use MinGW
 distributions. The Cygwin distributions will probably need some
