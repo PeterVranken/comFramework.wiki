@@ -16,7 +16,8 @@ can basically be integrated in any other Java application. The application
 interface of the parser mainly is the return of the parse tree. Although a
 powerful operation, which requires more than 5000 lines of code, it
 doesn't really bring a strong added value to your application since far
-the most of this code is just generated from the *antlr4* [grammar file](https://github.com/PeterVranken/comFramework/src/codeGenerator/dbcParser/Dbc.g4).
+the most of this code is just generated from the *antlr4*
+[grammar file](https://github.com/PeterVranken/comFramework/tree/main/codeGenerator/src/codeGenerator/dbcParser/Dbc.g4).
 
 The only additional reusable piece of code is the class
 *SemanticCheckListener*, which performs a (simple) semantic validation of

@@ -27,9 +27,9 @@ the Java 23 SDK.
 [Apache Ant 1.10.15](https://ant.apache.org/bindownload.cgi) is element of
 this repository. The proper call of Ant is pre-configured in some
 PowerShell scripts in folder
-[build](https://github.com/PeterVranken/comFramework/build). Before you
+[build](https://github.com/PeterVranken/comFramework/blob/main/build). Before you
 can begin, you will need to modify one basic PowerShell script,
-[*setEnv.ps1*](https://github.com/PeterVranken/comFramework/build/setEnv.ps1),
+[*setEnv.ps1*](https://github.com/PeterVranken/comFramework/tree/main/build/setEnv.ps1),
 which prepares the environment, such that the other scripts will be able
 to locate the required build tools, mainly the Java compiler.
 
@@ -38,12 +38,12 @@ to locate the required build tools, mainly the Java compiler.
 For reasons nobody will ever understand the size of the StringTemplate V4
 templates is limited to 64k. Unfortunately, this is not clearly documented
 but appears only in a note in a sub-ordinated later manual section (see
-[StringTemplate V4 manual](https://svn.code.sf.net/p/comframe/code/codeGenerator/trunk/doc/ST4-270115-0836-52.pdf), p. 52). Even worse, there seems to be no runtime
-check for this limit and the StringTemplate engine silently fails to
-generate the desired output. Instead of getting a clear error message like
-"Template size limit exceeded" one gets arbitrarily fragmented text
-output. While the limit is just hard to understand can this be considered
-a true bug of the engine.
+[StringTemplate V4 manual](https://github.com/PeterVranken/comFramework/tree/main/codeGenerator/doc/ST4-270115-0836-52.pdf),
+p. 52). Even worse, there seems to be no runtime check for this limit and
+the StringTemplate engine silently fails to generate the desired output.
+Instead of getting a clear error message like "Template size limit
+exceeded" one gets arbitrarily fragmented text output. While the limit is
+just hard to understand can this be considered a true bug of the engine.
 
 The size limitation does not apply to the generated output and nor to the
 size of template group files but only to each distinct template.

@@ -154,7 +154,8 @@ as sub-folders:
   files. There's neither a library nor a makefile; the intention is to
   integrate this code into the aimed project as source files.<p>
     There's the template of a configuration header file, see
-  [*canInterface/code/ede_eventDispatcherEngine.config.h.template*](https://github.com/PeterVranken/comFramework/code/eventDispatcher/ede_eventDispatcherEngine.config.h.template).
+  [*canInterface/code/ede_eventDispatcherEngine.config.h.template*](https://github.com/PeterVranken/comFramework/tree/main/canInterface/code/eventDispatcher/ede_eventDispatcherEngine.config.h.template).
+  
   This file is copied to the target project, renamed to
   *ede_eventDispatcherEngine.config.h* and the contained \#define's are
   set according to the needs of target platform and project (e.g.

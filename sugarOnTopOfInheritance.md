@@ -21,13 +21,14 @@ path so that they can be found there) and reference them from all your
 code generation applications. Regardless, you should not modify them.
 
 However, even without breaking this concept it is possible to customize
-the library files in an application dependent fashion. This is what Terence
-Parr, the designer of StringTemplate V4, calls "sugar on top of template
-inheritance", please refer to the [StringTemplate V4 manual](https://svn.code.sf.net/p/comframe/code/codeGenerator/trunk/doc/ST4-270115-0836-52.pdf), page 36.
-Those elements, which are anticipated for customization are defined as
-StringTemplate regions. Any application can override the definition of one
-or more regions, which means to replace the library defined text contents
-with your own.
+the library files in an application dependent fashion. This is what
+Terence Parr, the designer of StringTemplate V4, calls "sugar on top of
+template inheritance", please refer to the
+[StringTemplate V4 manual](https://github.com/PeterVranken/comFramework/tree/main/codeGenerator/doc/ST4-270115-0836-52.pdf),
+page 36. Those elements, which are anticipated for customization are
+defined as StringTemplate regions. Any application can override the
+definition of one or more regions, which means to replace the library
+defined text contents with your own.
 
 The code generator tool and the sample and library templates are licensed
 under LGPL. This does not necessarily mean that the files you generate

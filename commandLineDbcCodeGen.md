@@ -352,7 +352,7 @@ this engine is fully documented.
 
 Please refer to <http://www.stringtemplate.org/> or find a printable
 version of the manual as
-<https://github.com/PeterVranken/comFramework/codeGenerator/doc/ST4-270115-0836-52.pdf>.
+<https://github.com/PeterVranken/comFramework/tree/main/codeGenerator/doc/ST4-270115-0836-52.pdf>.
 
 Please note, as a matter of experience, you will have to read the
 StringTemplate V4 manual entirely before you can start to successfully
