@@ -52,7 +52,7 @@ Using another compiler than GCC will mean code changes in the application
 interface, command line evaluation in the first place.
 
 All C compilation and related operations is controlled from makefiles,
-which need the MinGW port of GNU make 3.81 or higher. If you type "make
+which need the MinGW port of GNU make 3.82 or higher. If you type "make
 --version" in a shell window this revision of make needs to respond. Other
 make derivatives or elder revisions of GNU make won't probably work.
 
@@ -109,13 +109,13 @@ the root directory of the Arduino installation. All tools are located
 via this variable.
 
 An installation of MinGW make is required. Modify the system path
-variable such that GNU MinGW make 3.81 is found when typing "make".
+variable such that GNU MinGW make 3.82 is found when typing "make".
 
 In a shell window type:
 
     make --version
 
-The MinGW port of GNU make 3.81 should respond. Now CD to one of the root
+The MinGW port of GNU make 3.82 should respond. Now CD to one of the root
 directories comFramework/canInterface/sampleIntegrations/arduinoSampleIntegration
 or comFramework/canInterface/sampleIntegrations/arduinoSampleIntegrationEmbeddedCoder
 of the Arduino samples and type:
@@ -131,7 +131,7 @@ further details.
 
 ## Windows sample integrations
 
-GNU make 3.81 needs to be installed. Under Windows, only use MinGW
+GNU make 3.82 needs to be installed. Under Windows, only use MinGW
 distributions. The Cygwin distributions will probably need some
 modifications of the makefiles.
 
@@ -148,7 +148,7 @@ settings. Maybe you need to alter this configuration first. The same holds
 if you have different GCC revisions installed and want to switch between
 them.
 
-If MinGW GNU make 3.81 and GCC are installed then you can CD to the root
+If MinGW GNU make 3.82 and GCC are installed then you can CD to the root
 directory comFramework/canInterface/sampleIntegrations/winSampleIntegration
 or comFramework/canInterface/sampleIntegrations/winTestMT of the Windows
 sample integrations and type:
