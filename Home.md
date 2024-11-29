@@ -1,7 +1,5 @@
 # comFramework 2.1
 
-CAUTION: This site is still under construction!
-
 ## About this project
 
 This project presents a flexible, widely customizable CAN communication
