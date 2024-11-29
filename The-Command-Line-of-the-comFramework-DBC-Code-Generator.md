@@ -2,7 +2,7 @@
 
 # Version 
 
-This overview has been generated for `codeGenerator` version 1.8.1.210.
+This overview has been generated for `codeGenerator` version 1.13.0.
 
 # Command line interface of `codeGenerator` 
 
@@ -59,16 +59,16 @@ elements of the configuration, file name and log level in the first place,
 can be adjusted through the command line. The order and position of these
 arguments on the command line don't matter.
 
--   `-h`, `--help`: Print the built-in help to the console and terminate
+-   `-h`, `--help`: Print the built-in help to the console and terminate.
 -   `-v`, `--verbosity`: Verbosity of all logging. Specify one out of OFF,
     FATAL, ERROR, WARN, or INFO as value. Optional, default is INFO if the
-    argument is not given
+    argument is not given.
 -   `-l`, `--log-file`: If given, a log file is written containing general
-    program flow messages
+    program flow messages.
 -   `-p`, `--log4j-pattern`: A pattern for the log file entries may be
     specified, e.g. "%d %p: [%t]: %m%n". See Java on-line help of class
     Log4j.PatternLayout for details. The default will be most often
-    sufficient
+    sufficient.
 
 The logging facilities of the back-end, the StringTemplate V4 template
 engine can be accessed and configured to a very limitted extend only:
@@ -96,20 +96,21 @@ the global context is left forever once another context is opened.
     standard templates are used then the cluster name needs to be a valid
     identifier of the programming language `C`.<p>
       Optional, may be given once in the global context. Default is
-    "cluster"
+    "cluster".
    
 -   `-me`, `--node-name`: The name of the network node code is generated
-    for. This name is not meaningless; it needs to match an element from
-    the node name list in the network databases. The match is required to
-    figure out whether a frame or signal is sent or received or not
-    processed by the generated code.<p>
+    for. The name needs to match an element from the node name list in the
+    network databases. The match is required to figure out whether a frame
+    or signal is sent or received or not processed by the generated
+    code.<p>
       The name needs to be passed in in the global context; this is the
     variant of the name that is put into the data model as field
-    [`Cluster.nodeName`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Cluster.html) and that is used in the generated code.<p>
+    [`Cluster.nodeName`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Cluster.html)
+    and that is used in the generated code.<p>
       The name can also be passed in in the local context of a bus
     definition. There it is optional and used only in case the network
     database of that bus uses a deviating name for the same node. These
-    variants of the name won't show up in the data model
+    variants of the name won't show up in the data model.
 
 ## The CAN bus context 
 
@@ -122,11 +123,11 @@ frames would be ignored.
     specified name is meaningless but it is put into the data model and
     can be referenced from a template. It'll likely be used to tag symbol
     names and more in order to shape a namespace for the objects of this
-    bus. If the application's standard templates are used then the bus
+    bus. If the code generator's standard templates are used then the bus
     name needs to be a valid identifier of the programming language `C`.<p>
       This argument opens the local context of a new bus specification. It
     can be used repeatedly to define several buses. This parameter is
-    mandatory, at least one bus must be defined in the cluster
+    mandatory, at least one bus must be defined in the cluster.
 
 -   `-dbc`, `--network-file-name`: The name of the network database file,
     which specifies the currently defined bus. Must be given in the
@@ -145,7 +146,7 @@ frames would be ignored.
     transmission behavior for the test device, which is intended to talk
     to that node.<p>
       This argument must be given in the bus context only. Optional,
-    default is false
+    default is false.
 
 -   `-id`, `--include-frame-id`: A frame ID or a range (a colon separated
     pair) of those. The frames with the given ID or with an ID in the
@@ -157,7 +158,7 @@ frames would be ignored.
     of included frames.<p>
       This argument can be used any number of times in the context of a bus
     specification. It must not be used in the global context; there's no
-    common default for all buses or network database files
+    common default for all buses or network database files.
 
 -   `-fr`, `--re-include-frame-name`: Add frames by name to the set of
     included frames. All frames whose names match with this regular
@@ -166,19 +167,22 @@ frames would be ignored.
       Optional. This argument can be used once in the context of a bus
     specification. It can be set once in the global context, too, then it
     becomes the default value for all bus specifications that do not set
-    the value themselves
+    the value themselves.
 
 -   `-ex`, `--exclude-frame-id`: A frame ID or a range (a colon separated
     pair) of those. The frames with the given ID or with an ID in the
     given range (both boundaries are including) are added to the set of
     excluded frames.<p>
+      Note, this option doesn't discriminate between 11 Bit standard and
+    29 Bit extended IDs. It'll not be possible to selectively exclude
+    either standard or extended IDs in the number range 0..2047.<p>
       All frames from the set of included frames, which do not belong to the
     set of excluded frames, form the set of supported frames. Only the
     supported frames will be considered during processing of the network
     database file.<p>
       This argument can be used any number of times in the context of a bus
     specification. It must not be used in the global context; there's no
-    common default for all buses or network database files
+    common default for all buses or network database files.
 
 -   `-exfr`, `--re-exclude-frame-name`: Add frames by name to the set of
     excluded frames. All frames whose names match with this regular
@@ -187,7 +191,7 @@ frames would be ignored.
       Optional. This argument can be used once in the context of a bus
     specification. It can be set once in the global context, too, then it
     becomes the default value for all bus specifications that do not set
-    the value themselves
+    the value themselves.
 
 -   `-s`, `--special-signal-name`: The name of a special signal. The
     intended use case are signals, which have a meaning to the
@@ -208,7 +212,7 @@ frames would be ignored.
       The argument can be used in the global context, too, then it becomes
     the default value for all bus specifications that do not set the value
     themselves (together with the related `re-special-signal`).<p>
-      Optional, no special signal is requested if not used at all
+      Optional, no special signal is requested if not used at all.
 
 -   `-re`, `--re-special-signal`: The special signal is the very one of a
     frame, which matches against this regular expression; the entire name
@@ -220,7 +224,7 @@ frames would be ignored.
     request. It can be used once for each special signal request; if used
     it needs to immediately follow the name of the special signal.<p>
       Optional, by default the regular expression is identical to the
-    `special-signal-name`
+    `special-signal-name`.
 
 ## The user options context 
 
@@ -235,7 +239,7 @@ frames would be ignored.
     output generation block. It can be used any number of times in
     each of these contexts. All options specified in the global context
     will become default values for all buses and output generation
-    blocks but they may be redefined or overridden in those contexts
+    blocks but they may be redefined or overridden in those contexts.
 
 -   `-ov`, `--user-option-value`: Specify the value of a user option or
     attribute (see `user-option-name`).<p>
@@ -250,7 +254,7 @@ frames would be ignored.
       This argument is optional. If omitted then the template will
     receive the value `Boolean(true)`. This means that Boolean code
     generation control switches can be passed in by simply putting
-    `-op <nameOfSwitch>` on the command line
+    `-op <nameOfSwitch>` on the command line.
 
 ## The output file context 
 
@@ -262,8 +266,16 @@ frames would be ignored.
     repeatedly given.<p>
       Note, directories missing in the path to the designated file will be
     created by the application.<p>
-      This argument must be used once and only once in the context of an
-    output generation block
+      The generated output can be written into a standard console
+    stream, too. Two file names are reserved to do so:
+    
+        - stdout
+        - stderr
+
+    If the output of the information rendering process is redirected
+    to the console then you should raise the logging level to WARN
+    at minimum; if rendering is successful then the rendered data
+    model won't be intermingled with application progress information.
 
 -   `-t`, `--template-file-name`: The name of the StringTemplate V4
     template file, which is applied to render the contents of the network
@@ -276,7 +288,7 @@ frames would be ignored.
     demonstrate how to set the class path appropriately. Consider using
     argument `string-template-verbose` if locating files causes trouble.<p>
       The argument must be used once and only once in the context of an
-    output generation block
+    output generation block.
 
 -   `-tn`, `--template-name`: A StringTemplate V4 template file typically
     contains a set of (nested) templates. This argument names the root
@@ -287,7 +299,7 @@ frames would be ignored.
       The argument can be used once in the global context, too, then the
     global value becomes the default for all output generation blocks
     that do not specify the value themselves. Optional, the default is
-    "renderCluster" if this argument is not used at all
+    "renderCluster" if this argument is not used at all.
 
 -   `-tc`, `--template-arg-name-cluster`: The contents of the network
     database files are passed to the selected template as a template
@@ -297,7 +309,7 @@ frames would be ignored.
       The argument can be used once in the global context, too, then the
     global value becomes the default for all output generation blocks
     that do not specify the value themselves. Optional, the default is
-    "cluster" if this argument is not used at all
+    "cluster" if this argument is not used at all.
 
 -   `-ti`, `--template-arg-name-info`: Some general information (date and
     time, file names, etc.) is passed to the selected template as a
@@ -308,7 +320,7 @@ frames would be ignored.
       The argument can be used once in the global context, too, then the
     global value becomes the default for all output generation blocks that
     do not specify the value themselves. Optional, the default is "info"
-    if this argument is not used at all
+    if this argument is not used at all.
 
 -   `-w`, `--template-wrap-column`: This integer argument is passed to the
     render function of StringTemplate V4. The templates can be written such
@@ -319,7 +331,7 @@ frames would be ignored.
       The argument can be used once in the global context, too, then the
     global value becomes the default for all output generation blocks that
     do not specify the value themselves. Optional, the default is not
-    to wrap lines if this argument is not used at all
+    to wrap lines if this argument is not used at all.
 
 # The data model 
 
@@ -350,8 +362,9 @@ two objects of class `Cluster` and `Info` from the data model are passed
 to the StringTemplate V4 template engine and how to write templates for
 this engine is fully documented.
 
-Please refer to <http://www.stringtemplate.org/> or find a printable
-version of the manual as
+Please refer to
+<https://github.com/antlr/stringtemplate4/blob/master/doc/index.md> or
+find a printable version of the manual as
 <https://github.com/PeterVranken/comFramework/tree/main/codeGenerator/doc/ST4-270115-0836-52.pdf>.
 
 Please note, as a matter of experience, you will have to read the

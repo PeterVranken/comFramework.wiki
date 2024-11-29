@@ -180,7 +180,7 @@ where *attribName()* could be a sub-template, which uses
 StringTemplate V4 map object:
 
 ~~~~~~~~~~~~~~~~
-// Provide the differing, bus-sepcific name of the same attribute.
+// Provide the differing, bus-sepcific names of the same attribute.
 attribNameSendModeMap ::= 
   [ "BUS_A": "msgSendMode"
   , "BUS_B": "GenMsgSendType"
@@ -188,10 +188,8 @@ attribNameSendModeMap ::=
   , default: {<info.error.("Attribute name not defined for this bus. Check your template code")>}
   ]
   
-// Returns bus specific name of the attribute that indicates the message
-// send mode.
-//   Note, the bus name is read by attribute scoping. "bus" needs to be in
-// scope.
+// Returns bus specific name of the attribute that indicates the message send mode.
+//   Note, the bus name is read by attribute scoping. "bus" needs to be in scope.
 attribNameSendMode() ::= "<attribNameSendModeMap.(bus.name)>"
 
 <if(frame.attribMap.(attribNameSendMode()).is.regular)>
@@ -208,8 +206,8 @@ attribNameSendMode() ::= "<attribNameSendModeMap.(bus.name)>"
 
 If even the enumerations are differently defined, i.e., they may specify
 the basically same send modes using differently named enumeration values,
-then the same concept can to be applied to equlize them: *is* is itself a
-map and the queried value can in turn become an expression like this:
+then the same concept can be applied to harmonize them: *is* is itself a
+map and the queried value can in turn become an expression, like this:
 
 ~~~~~~~~~~~~~~~~
 <if(frame.attribMap.(attribNameSendMode()).is.(enumSendModeRegular()))>
@@ -244,8 +242,8 @@ maintain by a human is it rather straightforward to design a
 StringTemplate V4 template, that renders the internal data model in such a
 typical C initializer expression. A strong recommendation is to use the
 designated initializers of C99 for this purpose, for sake of much better
-readability of the generated code. Although available for nearly 20 years
-is this technique barely applied by commercial code generators.
+readability of the generated code. Although available for 25 years
+is this technique still barely applied by commercial code generators.
 
 The functional code will most probably require the set of pack and unpack
 functions, that compose frames from signals and decompose frames into
@@ -266,3 +264,6 @@ Applying this pattern means to write your functional code once, with a
 high degree of reusability in different environments and with different
 network databases. And a rather simple configuration of the code generator
 on the other hand.
+
+Our sample integrations of the CAN interface provide a lot of demo code to
+support this concept.

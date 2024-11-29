@@ -4,7 +4,10 @@
 
 The comFramework Code Generator and Excel Exporter have been implemented
 using Java version 23, but the JVM byte code can still be generated for
-the old but still frequently used version 8 (aka 1.8).
+the old but still frequently used Java version 8 (aka 1.8).
+<!-- (See,
+https://docs.oracle.com/javase/specs/jvms/se23/html/jvms-4.html, visited
+Nov 2024.) -->
 
 A Java SDK or RTE is not element of this repository but required for build
 or execution, respectively. The installation of an according Java system

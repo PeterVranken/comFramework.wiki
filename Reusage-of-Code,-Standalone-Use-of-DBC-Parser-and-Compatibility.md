@@ -3,14 +3,13 @@
 # Reusing the parser implementation in other Java applications
 
 *comFramework*'s code generator includes a parser for CAN network
-databases, i.e. files of the DBC format, the typical file name extension
+databases, i.e., files of the DBC format, the typical file name extension
 is _.dbc_. The availability of open source implementations for DBC file
-parsers is poor (you might have a look at
-<https://sourceforge.net/projects/cantools> for an implementation in C) and
-people may be interested in reusing the DBC parser of *comFramework*.
+parsers is poor and people may be interested in reusing the DBC parser of
+*comFramework*.
 
-The implementation of the parser is done in Java 18 (byte code version 62)
-using the parser generator *antlr4* (<http://www.antlr.org/>). The parser
+The implementation of the parser is done in Java using the parser
+generator *antlr4* (<http://www.antlr.org/>, visited Nov 2024). The parser
 is implemented as Java package *codeGenerator.dbcParser* and this package
 can basically be integrated in any other Java application. The application
 interface of the parser mainly is the return of the parse tree. Although a
@@ -18,26 +17,28 @@ powerful operation, which requires more than 5000 lines of code, it
 doesn't really bring a strong added value to your application since far
 the most of this code is just generated from the *antlr4*
 [grammar file](https://github.com/PeterVranken/comFramework/tree/main/codeGenerator/src/codeGenerator/dbcParser/Dbc.g4).
+You are better off by directly integrating *antlr4* into your application
+and only reusing the grammar file.
 
 The only additional reusable piece of code is the class
 *SemanticCheckListener*, which performs a (simple) semantic validation of
 the parse result. The *antlr4* grammar does not check all static elements
-of the syntax definition. Forcing the grammar to do all of this would
-sometimes be too cumbersome. To give a single example: For obscure
-reasons, the name of an attribute is defined to be an identifier enclosed
-in double quotes - a syntax construct, which conflicts with the common
-character string. The grammar accepts any double quote enclosed character
-string for attribute name and only *SemanticCheckListener* will validate
-that the characters indeed form an identifier. A number of similar checks
-can be found in *SemanticCheckListener*, too.
+of the syntax definition. Forcing the grammar to do all of this would be
+too cumbersome. To give a single example: For obscure reasons, the name of
+an attribute is defined to be an identifier enclosed in double quotes - a
+syntax construct, which conflicts with the common character string. The
+grammar accepts any double quote enclosed character string for attribute
+name and only *SemanticCheckListener* will validate that the characters
+indeed form an identifier. A number of similar checks can be found in
+*SemanticCheckListener*, too.
 
 The code generator application needs a lot more of semantic checks. The
 implementation of these checks requires the same complex data structures
 for organizing and handling the parsed information as the application
 anyway needs. Therefore these checks are implemented as implicit part of
-the application itself; the checks are a kind of side effect of the build
-up of the required data structures. The code can be found as Java class
-implementation file
+the application itself; the checks are a kind of side effect of the
+build-up of the required data structures. The code can be found as Java
+class implementation file
 *codeGenerator/dataModelListener/DataModelListener.java*. It won't be
 reusable as such in your Java application but it can serve as valuable
 documentation of how to do the semantic interpretation of the *antlr4*
@@ -46,19 +47,19 @@ delivered parse tree.
 Summarizing, the following suggestions can be given:
 
 - The complete package *codeGenerator.dbcParser* can be integrated in your
-  Java 7 (version 1.7) application but it will probably not pay off
+  Java 7 (version 1.7) application but it will probably not pay off.
 - The grammar file *codeGenerator/dbcParser/Dbc.g4* can be reused and
   it'll pay off. Your application will integrate *antlr4* into the build
-  process to generate code from this file
+  process to generate code from this file.
 - You will probably reuse the class implementation file
   *codeGenerator/dbcParser/SemanticCheckListener.java* if you decide to
-  reuse the grammar file
+  reuse the grammar file.
 - The syntax definition of DBC files is incomplete and buggy. (See Vector
-  Informatik, DBC_File_Format_Documentation.pdf) You can use the grammar
+  Informatik, DBC_File_Format_Documentation.pdf.) You can use the grammar
   file *Dbc.g4* as a documentation of many of the inconsistencies, gaps
-  and pitfalls
+  and pitfalls.
 - You can use the Java class implementation *DataModelListener.java* as
-  documentation of required semantic checks
+  documentation of required semantic checks.
 
 
 # Using the code generator as standalone DBC parser
@@ -162,21 +163,21 @@ It makes these decisions even more difficult that many real existing
 *_.dbc_ files don't even comply with those rules, which are doubtless
 specified in this document. Here are some typical errors:
 
-- Attribute names do not match the syntax definition of an identifier
-- The values of attributes are out of range or have the wrong type
-- Attributes don't have a default value
-- Enumeration values have negative numeric values
+- Attribute names do not match the syntax definition of an identifier.
+- The values of attributes are out of range or have the wrong type.
+- Attributes don't have a default value.
+- Enumeration values have negative numeric values.
 
-This parser's implementation tends to report all of these (and more)
-issues as a warning only but it is stricter as soon as a syntax problem
-could cause trouble in the given context of the intended code generation.
-As an example, it is common practice to use the attribute name as a
-variable or struct member name in the generated code. This would fail if
-the attribute name is a non-identifier string already in the input;
-consequently, the parser stops with error when encountering an attribute
-name like *my@tribute* instead of *myAttribute*. Contrary to this, a
-negative enumeration value is likely uncritical in the context of later
-code generation and is reported as a warning only.
+Our parser's implementation tends to report detected issues as a warning
+only but it is stricter as soon as a syntax problem could cause trouble in
+the given context of the intended code generation. As an example, it is
+common practice to use the attribute name as a variable or struct member
+name in the generated code. This would fail if the attribute name is a
+non-identifier string already in the input; consequently, the parser stops
+with error when encountering an attribute name like *my@tribute* instead
+of *myAttribute*. Contrary to this, a negative enumeration value is likely
+uncritical in the context of later code generation and is reported as a
+warning only.
 
 The parser has been tested with a lot of input files. Due to the reasons
 discussed before there was a low but not insignificant percentage of

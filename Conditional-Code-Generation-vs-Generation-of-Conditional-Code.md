@@ -138,5 +138,5 @@ sendFrameAt100ms(678, tmpDataAry, 6);
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The preprocessor condition is always predetermined true for exactly one
-case. Encountering such code a human programmer would frowningly discard
+case. Encountering such code, a human programmer would frowningly remove
 all other cases but for auto-generated code it's still acceptable.
