@@ -180,7 +180,7 @@ Update of data model:
 The cell representation now offers a JSON and widely C/C++ compatible text
 representation, so that string objects of these contexts can be created.
 Update of data model: The support of string comparison operations has
-been adopted from codeGenerator. &lt;info.str&gt; is a new attribute, which
+been adopted from codeGenerator. `<info.str>` is a new attribute, which
 offers some comparison operations, including matching to regular
 expressions. Text fields of the data model (e.g., cell contents) can be
 compared with one another or with expected contents.

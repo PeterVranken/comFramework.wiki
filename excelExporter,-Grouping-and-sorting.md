@@ -91,49 +91,52 @@ column titles but not a data item.) On the command line, the columns B, D
 and A have been specified in this order as grouping columns, i.e., the cell
 contents in the 3rd, 5th and 2nd column form the path:
 
-i	A	B	C	D	E
-1			t		0
-2	P		s		34
-3	u	v	x	y	12
-4	U	V	X	Y	-1
-5		V	q	Y	
-6	Y	V	q		1
+| i| A| B| C| D|  E|
+|--|--|--|--|--|---|
+| 1|  |  | t|  |  0|
+| 2| P|  | s|  | 34|
+| 3| u| v| x| y| 12|
+| 4| U| V| X| Y| -1|
+| 5|  | V| q| Y|   |
+| 6| Y| V| q|  |  1|
+
 After parsing there are six row objects in five groups in the data model.
 (The count of groups includes the root container, the worksheet.) Each row
 object has up to six properties. (Empty cells mean an omitted property or
-a null value during template expansion.) Here's the list of row objects
+a *null* value during template expansion.) Here's the list of row objects
 with their property values and the path to the container, which owns them:
 
-Path=/: i=1, C=t, E=0
-Path=/P/: i=2, A=P, C=s, E=34
-Path=/v/y/u/: i=3, A=u, B=v, C=x, D=y, E=12
-Path=/V/Y/U/: i=4, A=U, B=V, C=X, D=Y, E=-1
-Path=/V/Y/: i=5, B=V, C=q, D=Y
-Path=/V/Y/: i=6, A=Y, B=V, C=q, E=1
+1. Path=/: i=1, C=t, E=0
+2. Path=/P/: i=2, A=P, C=s, E=34
+3. Path=/v/y/u/: i=3, A=u, B=v, C=x, D=y, E=12
+4. Path=/V/Y/U/: i=4, A=U, B=V, C=X, D=Y, E=-1
+5. Path=/V/Y/: i=5, B=V, C=q, D=Y
+6. Path=/V/Y/: i=6, A=Y, B=V, C=q, E=1
+
 Nomenclature: The designation /a/b/c/ in the list means that the row
 object is stored in group "c", which is a sub-group of group "b", which is
 a sub-group of "a", which is a sub-group of the root container, which is
 the representation of the worksheet. The row objects in the nested group
 "c" could be iterated with a template expression like:
-<sheet.a.b.c.rowAry:renderRow()>.
+`<sheet.a.b.c.rowAry:renderRow()>`.
 
-In our example, the template expression <sheet.V.Y.rowAry:{r|i=<r.i> }>
+In our example, the template expression `<sheet.V.Y.rowAry:{r|i=<r.i> }>`
 would visit the last two rows of the worksheet and render them as: "i=5 i=6 ".
 
 Please note the following:
 
-The root container, the worksheet itself, is owner or location of the
-row object if the cells in all grouping columns are left empty
-Empty cells in grouping columns are generally ignored, a path like
-//P// is considered the same as /P/. This explains why the 5th and 6th
-row object end up in the same group
-The order of grouping columns matters. B, D and A have been declared
-grouping columns in this order and consequently is the path of, e.g.,
-the 3rd row object /v/y/u/ but not /u/v/y/
-The path forming properties are still normal properties of the row
-object, i.e., they are accessible as any other property, they aren't
-filtered or hidden. Rendering a row object can be done in full
-awareness of the path, where it is located.
+-   The root container, the worksheet itself, is owner or location of the
+    row object if the cells in all grouping columns are left empty.
+-   Empty cells in grouping columns are generally ignored, a path like
+    //P// is considered the same as /P/. This explains why the 5th and 6th
+    row object end up in the same group.
+-   The order of grouping columns matters. B, D and A have been declared
+    grouping columns in this order and consequently is the path of, e.g.,
+    the 3rd row object /v/y/u/ but not /u/v/y/.
+-   The path forming properties are still normal properties of the row
+    object, i.e., they are accessible as any other property, they aren't
+    filtered or hidden. Rendering a row object can be done in full
+    awareness of the path, where it is located.
 
 ## Data modeling is a must
 
@@ -149,7 +152,7 @@ represents your data and that it can be rendered by excelExporter. Excel
 input format and StringTemplate V4 templates for rendering the information
 will be designed hand in hand. There's little chance that excelExporter
 can render your existing Excel files - with the (frequent) exception of
-simple tables.
+[simple tables](https://github.com/PeterVranken/comFramework/wiki/excelExporter,-Grouping-and-sorting/#Simple-tables).
 
 Another note relates to the complexity of the input. In theory is
 excelExporter capable to model any tree of data items. In practice you
@@ -164,7 +167,7 @@ become the limitation.
 
 The intended use case of the grouping is modeling data item hierarchies,
 trees of items of same or different kind. The concepts are show in the
-sample xls2dbc.
+sample [xls2dbc](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/samples/xls2dbc/).
 
 The sample models the communication on the CAN bus as used in automotive
 engineering. The CAN bus has nodes, which exchange CAN messages. A message
@@ -180,8 +183,8 @@ output of the same network database file. They differ in using one
 worksheet for holding all data items or different worksheets for data
 items of different kind and in that they reference child items in
 different ways. The implementations are held in the three sub-folders
-using.... Please have a look at all three implementations. The
-differences are outlined in the files readMe.txt in the three
+`using...`. Please have a look at all three implementations. The
+differences are outlined in the files `readMe.txt` in the three
 sub-folders.
 
 ### The group with a solitary row object
@@ -199,36 +202,38 @@ Remember, a group is not constituted by a special row or special command.
 It is constituted by the cell content of a specific column in the row.
 Take the following example of a worksheet:
 
-Name	Gender	Age
-Laura	female	45
-John	male	23
-George	male	34
-Tim	male	78
-Sarah	female	23
-The worksheet be not a simple table since column Name be declared
-a grouping column on the command line. The root container doesn't have any
-own row object but it has five sub-groups. Since all cells in column
-Name are different have all of these groups exactly one row object, the
-row object from the row which constitutes the group at the same time. The
-group is the model of a person and the columns Gender and Age hold
-properties of the person.
+|Name| Gender| Age|
+|----|-------|----|
+|Laura| female| 45|
+|John| male| 23|
+|George| male| 34|
+|Tim| male| 78|
+|Sarah| female| 23|
+
+The worksheet be not a [simple table](https://github.com/PeterVranken/comFramework/wiki/excelExporter,-Grouping-and-sorting/#Simple-tables)
+since column Name be declared a grouping column on the command line. The
+root container doesn't have any own row object but it has five sub-groups.
+Since all cells in column *Name* are different have all of these groups
+exactly one row object, the row object from the row which constitutes the
+group at the same time. The group is the model of a person and the columns
+*Gender* and *Age* hold properties of the person.
 
 Addressing to the usual fields of the data model we would have a
-StringTemplate V4 expression like <first(sheet.John.rowAry).Age> to get
+StringTemplate V4 expression like `<first(sheet.John.rowAry).Age>` to get
 John's age. To support the use case under consideration the data model has
-an alias for the pattern first(group.rowAry): The same result is yielded
-with the expression <group.prop> or <sheet.John.prop.Age> in our
+an alias for the pattern `first(group.rowAry)`: The same result is yielded
+with the expression `<group.prop>` or `<sheet.John.prop.Age>` in our
 example. The age can be read out as if it were a property of the group
-John. In fact prop is nothing else than a copy of the first element in
-the group's list rowAry but the naming of this field makes the template
+John. In fact `prop` is nothing else than a copy of the first element in
+the group's list `rowAry` but the naming of this field makes the template
 code much better readable in this use case.
 
-Another consideration applies. Getting the age of John in a template
+Another consideration applies. Getting the age of *John* in a template
 expression will barely by useful. Any real application will query the age
-of someone and someone will be specified by the contents of some cell
+of *someone* and *someone* will be specified by the contents of some cell
 in the Excel input, i.e., by a property of some related row object. In
 practice will the construct above only appear in combination with
-StringTemplate V4's indirection operator `.()`, e.g.: 
+StringTemplate V4's indirection operator `.()`, e.g.:
 
     renderAge(name) ::= "<name> is <sheet.(name).prop.Age> years old"
 
@@ -240,7 +245,7 @@ names.)
 
 Note, this concept works just the same with two or more grouping columns.
 The prerequisite for safe lookup becomes that the tuples are unambiguous.
-Extending the example with another grouping column Last Name we could
+Extending the example with another grouping column *Last Name* we could
 write the template like:
 
     renderAge(givenName,lastName) ::= <<
@@ -248,7 +253,7 @@ write the template like:
     >>
 
 The expression `<sheet.(lastName).(givenName)>` requires that column
-Last Name has been declared a grouping column before column Name.
+*Last Name* has been declared a grouping column before column *Name*.
 
 # Sorting groups and row objects
 
@@ -256,7 +261,7 @@ The elements in the lists in the data model can be sorted. By default the
 elements will have the order of appearance at parsing time. Sorting can be
 applied to lists of workbooks, lists of worksheets, lists of groups of row
 objects and to lists of row objects. It is controlled by the command line
-arguments named --sort-....
+arguments named `--sort-...`.
 
 ## General hints
 
@@ -264,7 +269,7 @@ The sort operator supports three kinds of sorting, lexical, ASCII and
 numerical. The main difference between the first two is the handling of
 the character case. Lexical sorting will mostly do what you intend, ASCII
 will place upper case names before lower case, regardless of the
-characters; Zorro will come before adam. More differences can result
+characters; *Zorro* will come before *adam*. More differences can result
 from language specific special characters.
 
 Numeric sorting relates to the numeric (floating point) value of the
@@ -291,7 +296,7 @@ objects is further discussed.
 
 Groups barely have properties besides their name. This is why sorting
 groups is restricted to sorting according to their name. (The special case
-of groups having a solitary row object, where the only row object's
+of [groups having a solitary row object](https://github.com/PeterVranken/comFramework/wiki/excelExporter,-Grouping-and-sorting/#The-group-with-a-solitary-row-object), where the only row object's
 properties are considered the group's properties at the same time is not
 supported by the sorting concept.) Numeric sorting is technically
 supported but won't have noticeable significance since group names are true
@@ -300,7 +305,7 @@ names in most use cases.
 Specifying that groups should be sorted is done in the command line
 context of the column, which constitutes the groups. If
 a column is specified to be a grouping column with command line argument
---is-grouping-column then the argument --sort-order-of-column will
+`--is-grouping-column` then the argument `--sort-order-of-column` will
 enable sorting and select the sort order. This sort order is applied to
 all groups, which are created by cell entries found in this column.
 
@@ -308,9 +313,9 @@ If the configuration specifies a single column as grouping column then all
 created groups will have the same parent, the container object that
 represents the complete worksheet. All groups are siblings in the same
 list of groups owned by this container. In a StringTemplate V4 template
-this list is accessed by an expression like <sheet.groupAry> and this
+this list is accessed by an expression like `<sheet.groupAry>` and this
 is the list, which will be sorted. An iteration like
-<sheet.groupAry:{gr|Group: <gr.name_><\n>}> will display the sorted
+`<sheet.groupAry:{gr|Group: <gr.name_><\n>}>` will display the sorted
 list.
 
 In general, sorting groups means to sort the field groupAry of the
@@ -324,26 +329,28 @@ parent.
 
 A specific complexity arises. In typical use cases all child groups of the
 same parent group will be constituted by cell entries of the same column
-but this is not necessarily the case. See section Example
+but this is not necessarily the case. See section [Example](https://github.com/PeterVranken/comFramework/wiki/excelExporter,-Grouping-and-sorting/#Example)
 above: The cells from the path scheme can be left empty.
 
 Have a look at the following table, which depicts a hypothetic parsed
 worksheet. Be columns Path1 and Path2 declared grouping columns in
 this order:
 
-i	Path1	Path2	PropA	PropB
-1	G1	GG1	Hello	3.14
-2	G2	GG1	abc	1
-3		G1	World	2.71
-4	G3	GG1	foo	-1
-5	G1		x	0.99
-6	G3	GG2	bar	99
-In this example row objects i=1, i=3 and i=5 reside in the same group G1
-(i=1 in a nested subgroup GG1 of G1), which is a child of the root
-group, the worksheet object. Its siblings are G2 and G3. Row objects
-i=1 and i=5 make the reference to group G1 in column Path1, while row
-object i=3 makes the reference to the same group in column Path2. The
-sort configuration for group G1 and its siblings needs to be taken from
+|i| Path1| Path2| PropA| PropB|
+|-|------|------|------|------|
+|1|    G1|   GG1| Hello|  3.14|
+|2|    G2|   GG1|   abc|     1|
+|3|      |    G1| World|  2.71|
+|4|    G3|   GG1|   foo|    -1|
+|5|    G1|      |     x|  0.99|
+|6|    G3|   GG2|   bar|    99|
+
+In this example row objects i=1, i=3 and i=5 reside in the same group `G1`
+(i=1 in a nested subgroup `GG1` of `G1`), which is a child of the root
+group, the worksheet object. Its siblings are `G2` and `G3`. Row objects
+i=1 and i=5 make the reference to group `G1` in column `Path1`, while row
+object i=3 makes the reference to the same group in column `Path2`. The
+sort configuration for group `G1` and its siblings needs to be taken from
 two different columns' attributes - and can easily be contradictory.
 
 This is resolved by the simple rule, that successfully running
@@ -352,8 +359,8 @@ application run is otherwise aborted with error message and no output
 shall be generated.
 
 For our example it would mean to either specify the same sorting for both
-columns Path1 and Path2 on the command line or to move the cell
-contents "G1" in row i=3 from column Path2 to column Path1. Note,
+columns `Path1` and `Path2` on the command line or to move the cell
+contents "G1" in row i=3 from column `Path2` to column `Path1`. Note,
 while the latter has no impact on the grouping structure of the data model
 will it alter the properties of row object i=3, which can be painful in a
 real application with more meaningful column titles.
@@ -363,15 +370,15 @@ real application with more meaningful column titles.
 The row objects, which are owned by a group (which is the root container
 representing the entire worksheet in simple cases), can be sorted, too.
 This relates to the order of elements in the data model fields
-<group.rowAry>.
+`<group.rowAry>`.
 
 The row objects are sorted with respect to the values of their properties.
 Since properties are related to or constituted by columns is it natural to
 find the sorting configuration again in the columns' attributes. Actually,
-the same command line argument --sort-order-of-column is applied, this
+the same command line argument `--sort-order-of-column` is applied, this
 time to one or more columns, which are not grouping columns.
 
-If command line argument --sort-order-of-column is applied to a single
+If command line argument `--sort-order-of-column` is applied to a single
 property column then the row objects will be sorted according to their
 values of the property, which relates to that column.
 
@@ -386,7 +393,7 @@ and can consequently use differing sort configurations.
 Row objects can have several properties constituted by several columns.
 All of these can be specified to do sorting. All sorted columns get a
 priority; the priority can either be set explicitly with command line
-argument --sort-priority-of-column or it is determined by the order of
+argument `--sort-priority-of-column` or it is determined by the order of
 appearance of the column attributes specification on the command line:
 columns specified earlier get the higher priority.
 
@@ -396,4 +403,4 @@ highest priority; only those row objects, which have the same property
 value will be decided according to the sorting property with next lower
 priority.
 
-Prioritized sorting of row objects is demonstrated in sample sortedTable.
+Prioritized sorting of row objects is demonstrated in sample [sortedTable](https://github.com/PeterVranken/comFramework/tree/main/excelExporter/samples/sortedTable/).
