@@ -15,7 +15,7 @@ useless if there's no clear awareness which actual fields, methods and
 collections of those the application uses.
 
 Further reading of this text requires that you have read the
-[StringTemplate V4 manual](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/doc/ST4-270115-0836-52.pdf) and understood the concepts of the template
+[StringTemplate V4 manual](https://github.com/PeterVranken/comFramework/blob/main/excelExporter/doc/ST4-270115-0836-52.pdf) and understood the concepts of the template
 expressions, i.e. how to access fields and methods of Java objects and how
 to use the iterations along collections.
 
@@ -73,7 +73,7 @@ these sub-groups.
 This [inner part of the data model](#The-inner-part-of-the-data-model-worksheet-and-RowObjectContainer), the worksheet, is depicted as UML
 diagram in section UML diagrams at the bottom of this page.
 
-The [outer part of the data model](#The-outer-part-of-the-data-model-cluster-workbook-worksheet-groups), shown as UML in the same section,
+The [outer part of the data model](#The-outer-part-of-the-data-model-cluster-workbook-worksheet-worksheet-groups), shown as UML in the same section,
 relates to the cluster (the root of all), the workbooks, which consist of
 worksheets and the worksheet groups, which can be used to agglomerate the
 same set of worksheets in another, customized way: Instead of relating the
@@ -90,7 +90,7 @@ mention all their fields. We focus on statements like: "the workbook
 contains sheets" but don not mention the other properties of the workbook
 like name or file name of the Excel file. The details of all elements can
 be found in the UML diagrams in section [UML diagrams](#uml-diagrams) at
-the bottom of this page and in the [Javadoc](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/doc/dataModel/index.html?overview-summary.html) of the data model.
+the bottom of this page and in the [Javadoc](https://petervranken.github.io/comFramework/excelExporter/trunk/doc/dataModel/index.html?overview-summary.html) of the data model.
 
 ## From cluster to workbook
 
@@ -98,7 +98,7 @@ The root of the data model is the cluster. The cluster is a map of all the
 parsed Excel workbooks. The cluster object is passed to the StringTemplate
 V4 template as an attribute; having this attribute `cluster`, the workbook
 object can be accessed with StringTemplate V4's dot operator as
-`<cluster.myBooksName\>`. Please note, the field `myBooksName` in this
+`<cluster.myBooksName>`. Please note, the field `myBooksName` in this
 expression is the literal name of the workbook, where the name is
 specified by the application configuration (the command line). The name
 can be explicitly set but if nothing is said about the book's name then it
@@ -218,7 +218,7 @@ object.
 It is a basic assumption of our data model that all Excel input is row
 oriented. (Column-wise defined data is still processable but with degraded
 adequateness and thus readability of the template code, see sample
-[columnWise](https://sourceforge.net/p/comframe/code/HEAD/tree/excelExporter/trunk/samples/columnWise/).) A row is considered describing one data item and each cell of
+[columnWise](https://github.com/PeterVranken/comFramework/tree/main/excelExporter/trunk/samples/columnWise/).) A row is considered describing one data item and each cell of
 a row is considered describing one particular property of the item. The
 name of this property is the name of the column. The name of the column
 usually is the text content of the top most cell of the column but it can
@@ -235,7 +235,7 @@ representation would for example enable the use of the StringTemplate V4
 features to render numeric information in a particular, controlled way.
 The number could e.g. be rendered with a specific number of significant
 digits, as hexadecimal or whatsoever. Please refer to the
-[StringTemplate V4 manual](https://sourceforge.net/projects/comframe/files/ST4-270115-0836-52.pdf/download) for details.
+[StringTemplate V4 manual](https://github.com/PeterVranken/comFramework/blob/main/excelExporter/doc/ST4-270115-0836-52.pdf) for details.
 
 Example: The Excel worksheet have columns titled "Name", "DataType" and
 "Description". A sub-template rendering the row object from our previous
@@ -293,7 +293,7 @@ pattern to delegate the first kind of sheets into a group named
 `--group`.) All of these sheets will form the global worksheet group
 `Interfaces`. The root data model object `Cluster` has a map of all global
 worksheet groups; lookup is done by name of the group. Each worksheet group
-is modeled as a list of [ExcelWorksheet](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/doc/dataModel/excelExporter/excelParser/dataModel/ExcelWorksheet.html) objects.
+is modeled as a list of [ExcelWorksheet](https://petervranken.github.io/comFramework/excelExporter/doc/dataModel/excelExporter/excelParser/dataModel/ExcelWorksheet.html) objects.
 
 The processing of all interface sheets, regardless of how many
 input files have been parsed and regardless of how many sheets "Interface
@@ -352,7 +352,7 @@ worksheet columns. Please refer to command line arguments
 
 Groups are normally accessed by name through the map interface. However,
 to support iterative processing of arbitrary group and sub-group
-structures has the data model a list of groups, too. See [`RowObjectContainer`](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/doc/dataModel/excelExporter/excelParser/dataModel/RowObjectContainer.PseudoFieldName.html)'s
+structures has the data model a list of groups, too. See [`RowObjectContainer`](https://petervranken.github.io/comFramework/excelExporter/doc/dataModel/excelExporter/excelParser/dataModel/RowObjectContainer.PseudoFieldName.html)'s
 field `groupAry`, which is an alias of the base class' `itemAry`. Groups
 are accessed by name and they don't have further properties; consequently,
 groups can only be sorted by name and specifying a sort-priority is
@@ -373,7 +373,7 @@ sort configuration on a per workbook or per worksheet group base is not
 supported.
 
 Sorting data items is discussed in detail in the other Wiki page
-[Grouping and sorting](https://sourceforge.net/p/excelexporter/wiki/Grouping%20and%20sorting/).
+[Grouping and sorting](https://github.com/PeterVranken/comFramework/wiki/excelExporter,-Grouping-and-sorting/).
 
 # The Map interface
 
@@ -381,7 +381,7 @@ The typical StringTemplate V4 application renders an object of predefined
 data structure and of variable contents. The templates will use
 expressions like `<object.fieldName>` to access the data contents of the
 data model. With excelExporter the data structure strongly depends on the
-input data. In sample `firstSample`, template file [firstSample.stg](https://sourceforge.net/p/comframe/code/HEAD/tree/excelExporter/trunk/samples/firstSample/firstSample.stg), last lines,
+input data. In sample `firstSample`, template file [firstSample.stg](https://github.com/PeterVranken/comFramework/blob/main/excelExporter/samples/firstSample/firstSample.stg), last lines,
 you see that the data from the cells in the Excel worksheet columns
 "Country" and "Capital" are accessed by the template expressions
 `<row.Country>` and `<row.Capital>`, respectively. (`row` is the row
@@ -480,7 +480,7 @@ Note, `ParticularMapClass` is meant a place holder for an existing
 subclass of `ObjectMap` but `PseudoFieldName` is meant literally.
 
 For example, you will find the description of the pseudo-fields of the
-worksheet object as [ExcelWorksheet.PseudoFieldName](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/doc/dataModel/excelExporter/excelParser/dataModel/ExcelWorksheet.PseudoFieldName.html).
+worksheet object as [ExcelWorksheet.PseudoFieldName](https://petervranken.github.io/comFramework/excelExporter/doc/dataModel/excelExporter/excelParser/dataModel/ExcelWorksheet.PseudoFieldName.html).
 
 ## Map iteration
 
@@ -502,7 +502,7 @@ indirection `(propName)` to retrieve the cell object by the name
 got by the map iteration:
 
 ~~~~~~~~~~~~~~~
-<rowObj:{propName|Property <propName\> has the value <rowObj.(propName).text\><\n\>}\>
+<rowObj:{propName|Property <propName> has the value <rowObj.(propName).text><\n>}>
 ~~~~~~~~~~~~~~~
 
 The keys are iterated in ASCII order. This is implicit behavior of the
@@ -515,12 +515,14 @@ In StringTemplate V4 data models it's quite common to represent
 unavailable optional elements or empty sets by a Java `null`. In the
 template we have typical conditional expressions like:
 
-*<if(setOfObjects)\><setOfObjects:renderObject()\><else\>//
-Set of objects is empty!<endif\>*.
+~~~~~~~~~~~~~~~
+<if(setOfObjects)><setOfObjects:renderObject()><else>//
+Set of objects is empty!<endif>.
+~~~~~~~~~~~~~~~
 
 Such a construct will fail if the set is implemented as Java `Map` as it
 holds for many of our data model's items. The StringTemplate V4 engine
-interprets the expression `<if(map)\>` as a "if(map is not null and
+interprets the expression `<if(map)>` as a "if(map is not null and
 not empty)". The second part of the condition makes the difference. In our
 data model play map objects an important role, which are existent as Java
 object (thus not `null`) but which do not have any stored key, value pair.
@@ -532,7 +534,7 @@ the row objects in the group. The typical expression from above would fail
 for maps:
 
 ~~~~~~~~~~~~~~~
-<if(group)\><group.rowAry:renderRowObject()\><endif\>
+<if(group)><group.rowAry:renderRowObject()><endif>
 ~~~~~~~~~~~~~~~
 
 `group` may exist and `group.rowAry` may be not empty but no row object
@@ -542,7 +544,7 @@ always returns `true`. And even if a map `M` is `null` then `<M.exists>`
 is still a valid template expression; it evaluates to `false`. Therefore
 
 ~~~~~~~~~~~~~~~
-<if(group.exists)\><group.rowAry:renderRowObject()\><endif\>
+<if(group.exists)><group.rowAry:renderRowObject()><endif>
 ~~~~~~~~~~~~~~~
 
 will exactly do, what it is expected to.
