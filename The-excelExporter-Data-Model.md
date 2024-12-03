@@ -547,7 +547,7 @@ TODO (The info object is explained in the Javadoc of the data model.)
 
 ## The outer part of the data model: Cluster, workbook, worksheet, worksheet groups
 
-![The outer part of the data model: Cluster, workbook, worksheet, worksheet groups](https://petervranken.github.io/comFramework/excelExporter/doc/classDiagramDataModel/dataModel-topLevel.jpg"The outer part of the data model: Cluster, workbook, worksheet, worksheet groups")
+![The outer part of the data model: Cluster, workbook, worksheet, worksheet groups](https://petervranken.github.io/comFramework/excelExporter/doc/classDiagramDataModel/dataModel-topLevel.jpg "The outer part of the data model: Cluster, workbook, worksheet, worksheet groups")
 
 ## The inner part of the data model: Worksheet and RowObjectContainer
 
