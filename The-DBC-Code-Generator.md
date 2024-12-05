@@ -45,9 +45,11 @@ Embedded Coder interface description (just to put it into an example).
 ## Installation
 
 The code generator is a Java application. The installation is as simple as
-unpacking an archive and setting an environment variable. It is described
-in detail in the file
-[installation.txt](https://github.com/PeterVranken/comFramework/blob/main/codeGenerator/doc/installation.txt).
+unpacking an archive and optionally setting an environment variable. It is
+described in detail either
+[online](https://petervranken.github.io/comFramework/codeGenerator/doc/installation.html)
+or locally in your installation as file
+`codeGenerator/doc/installation.html`.
 
 ## Command line interface of code generator
 
