@@ -158,9 +158,14 @@ templates can be kept widely independent of the input format.
 
 ## Installation
 
-comFramework is mainly distributed as a ZIP archive. Some external tools
-like a C compiler are useful. Please find the installation guide as
-[Installation of distributed ZIP archive](https://github.com/PeterVranken/comFramework/wiki/Installation/).
+comFramework is distributed as a ZIP archive. The installation means
+extracting the archive, providing a Java JRE and setting a few environment
+variables.
+
+Please find the installation guide 
+[online in GitHub](https://github.com/PeterVranken/comFramework/wiki/Installation/)
+or as file [_comFramework/doc/installation.html_](doc/installation.html)
+after extracting the archive.
 
 ## Documentation
 
@@ -189,7 +194,7 @@ of the project. The Wiki pages shade a light at some most relevant,
 selected issues; a comprehensive, self-contained (printable) manual is not
 planned.
 
-As of today, November 2024, we have the following discussions in the Wiki
+As of today, December 2024, we have the following discussions in the Wiki
 pages:
 
 - [Installation of distributed ZIP archive](https://github.com/PeterVranken/comFramework/wiki/Installation/)
@@ -202,4 +207,4 @@ pages:
 - [The use of attributes](https://github.com/PeterVranken/comFramework/wiki/How-to-access-Attributes-in-the-Network-Database "How to access attributes in the network database?")
 - [A common pattern how to combine handwritten code with auto-generated code in a beneficial way](https://github.com/PeterVranken/comFramework/wiki/How-to-access-Attributes-in-the-Network-Database#typical-code-architecture "Typical code architecture")
 - [Sugar on top of inheritance or how to change the copyright notice](https://github.com/PeterVranken/comFramework/wiki/Sugar-on-Top-of-Inheritance-or-how-to-change-the-Copyright-Notice "Terence Parr: 'Sugar on top of inheritance'")
-- [Concept of excelExporter](https://sourceforge.net/p/excelexporter/wiki/Home/ "excelExporter's Wiki, still at SourceForge")
+- [Concept of excelExporter](https://github.com/PeterVranken/comFramework/wiki/Home/ "excelExporter's Wiki Home Page")

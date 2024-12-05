@@ -163,7 +163,7 @@ expression like `<sheet.rowAry:renderRowObject()>`.
 
 Continuing the previous example the row objects of the worksheet
 `InterfaceA` could be processed by an expression like
-`<cluster.Interfaces.InterfaceA.rowAry:renderRowObject()>`
+`<cluster.Interfaces.InterfaceA.rowAry:renderRowObject()>`.
 
 The detailed information about the row object is found as Javadoc
 description of the Java class `RowObject`.
@@ -323,7 +323,9 @@ in the context of any workbook. In the easiest case, where you parse one
 worksheet from a single Excel input file, your template could directly
 access the parsed data by an expression like:
 
-`<cluster.theOnlyWorksheet.rowAry:renderRowObject()>`
+~~~~~~~~~~~~~~~
+<cluster.theOnlyWorksheet.rowAry:renderRowObject()>
+~~~~~~~~~~~~~~~
 
 # Lists of objects and sorting
 
