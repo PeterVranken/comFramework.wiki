@@ -41,6 +41,15 @@ once as C program fragment.
 
 # Documentation
 
+## Installation
+
+excelExporter is a Java application. The installation is as simple as
+unpacking an archive and optionally setting an environment variable. It is
+described in detail either
+[online](https://petervranken.github.io/comFramework/excelExporter/doc/installation.html)
+or locally in your installation as file
+`excelExporter/doc/installation.txt`.
+
 ## Command line interface of excelExporter
 
 The usage of the tool is explained in the application's command line usage
@@ -176,137 +185,6 @@ pages, which directly relate to excelExporter:
 -   [Overview on the comFramework project](https://github.com/PeterVranken/comFramework/wiki/Home/)
 -   [excelExporter's Data Model](https://github.com/PeterVranken/comFramework/wiki/The-excelExporter-Data-Model/)
 -   [Grouping and sorting](https://github.com/PeterVranken/comFramework/wiki/excelExporter,-Grouping-and-sorting/)
-
-# Installation
-
-excelExporter is a Java application. The installation is as simple as
-unpacking an archive and optionally setting an environment variable. It is
-described in detail either
-[online](https://petervranken.github.io/comFramework/excelExporter/doc/installation.html)
-or locally in your installation as file
-`excelExporter/doc/installation.txt`.
-
-# What's new
-### Release 1.3
-
-This version increment was made to make a clean break when the project
-moved from SourceForge to GitHub. In fact, there are no significant
-changes to excelExporter since the last release, but there are a number of
-smaller corrections, mostly to the documentation.
-
-## Release 1.2
-
-Update of data model:
-
-The cell representation now offers a JSON and widely C/C++ compatible text
-representation, so that string objects of these contexts can be created.
-
-Update of data model: The support of string comparison operations has
-been adopted from codeGenerator. `<info.str>` is a new attribute, which
-offers some comparison operations, including matching to regular
-expressions. Text fields of the data model (e.g., cell contents) can be
-compared with one another or with expected contents.
-
-## Release 1.1
-
-Update of data model: The cell object now contains the field `is`, which
-is a map with a single key/value pair. The key is the text contents of the
-cell and the value is a Boolean true. This allows to do string compares
-with the cell contents in a template. The use case is using cells as
-selector for different, enumerated options; those cells must contain one
-out of a limited set of predefined possible character strings and the
-template can check, which one it is.
-
-## Release 1.0.5
-
-Integration of latest release of StringTemplate V4, which is 4.3.3.
-
-## Release 1.0.4
-
-Migration of source code to Java Open JDK 18.0.
-
-## Release 1.0.3
-
-Text output, which contains non ASCII characters is now saved to file as
-UTF-8. (Used to be a not specified, default code page.)
-
-Master sample `renderTable` re-designed. This actually is a small
-convenience application, which strongly simplifies the use of
-excelExporter for the most common use cases.
-
-Fix: We found an Excel workbook, which let to still unexpected runtime
-errors of POI when evaluating the cell contents. These Java
-RuntimeExceptions had made the application immediately abort rather then
-reporting the problem. Now, the evaluation of affected cells is skipped
-with warning and no reasonable cell contents are accessible from the
-templates.
-
-excelExporter has been migrated to the recent release of StringTemplate
-V4, which is 4.3.1. The only noticeable difference should be a fix of the
-white space handling in StringTemplate. It used to be very difficult to
-precisely control the generation of blank lines in the output. With this
-fix, the newline characters found in the templates are accurately conveyed
-into the generated output.
-
-Caution, this will likely mean that this version of the code generator
-will produce different output when using the same, existing templates. The
-differences are however restricted to blank lines and should not matter in
-C code generation environments.
-
-## Release 1.0
-
-After more than a year of hassle-free productive use of the tool we
-decided to make it a release and change the major field of the revision
-designation to one - even if there's only little new functionality.
-
-New sample renderTable: This folder contains pre-configured files for the
-most common use case of excelExporter. Copy these files to have a fully
-operational starting point for your excelExporter application - out of the
-box and without struggling with the complex and cumbersome command line of
-the tool.
-
-Error handling improved. Internal errors of StringTemplate V4 during
-rendering are now streamlined with the application logging. Before, they
-were printed in the log (together with the bulky but in the given context
-meaningless Java stack frame) but were not recognized or counted by the
-application.
-
-Minor improvements of documentation.
-
-Fix: The field `isBlank` of a CellObject in the data model was not
-operational. Blank cells are not put into the data model at all; so any
-access to this field would evaluate to either false (for normal, non blank
-cells) or null (for blank cells). Now the data model offers the logically
-inverse as isNotBlank: This evaluates to true for normal, non blank cells
-or null (interpreted as false) for blank cells. This change is the only
-reason for the increase of the version number of the data model.
-
-There should be no functional change for existing templates, which make
-use of the no longer existing field CellObject.isBlank: The behavior
-should be as wrong as it used to be. However, using the new field
-CellObject.isNotBlank, they can now be repaired.
-
-## Release 0.18
-
-New cell type `date` introduced for spreadsheet cell objects. Time and
-date designations read from an Excel spreadsheet can now be rendered with
-the StringTemplate V4 DateRenderer and using format strings, which are
-similar to the Java class SimpleDateFormat.
-
-A new sample has been added, timeAndDate, which demonstrates the new
-capabilities.
-
-## Release 0.17
-
-Documentation extended and many corrections made on documentation.
-
-The row object container got the new field prop to support the common use
-case of groups with a single row object.
-
-## Release 0.16
-
-The initial release. Full functionality of the application but preliminary
-state of samples and documentation.
 
 # Download
 
