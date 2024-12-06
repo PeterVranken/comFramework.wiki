@@ -558,7 +558,7 @@ StringTemplate V4 templates for excelExporter.
 
 TODO (The info object is explained in the Javadoc of the data model.)
 
-## UML diagrams
+# UML diagrams
 
 ## The outer part of the data model: Cluster, workbook, worksheet, worksheet groups
 
