@@ -167,7 +167,8 @@ become the limitation.
 
 The intended use case of the grouping is modeling data item hierarchies,
 trees of items of same or different kind. The concepts are show in the
-sample [xls2dbc](https://svn.code.sf.net/p/comframe/code/excelExporter/trunk/samples/xls2dbc/).
+sample
+[xls2dbc](https://github.com/PeterVranken/comFramework/tree/main/excelExporter/samples/xls2dbc/).
 
 The sample models the communication on the CAN bus as used in automotive
 engineering. The CAN bus has nodes, which exchange CAN messages. A message
