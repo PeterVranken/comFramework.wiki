@@ -218,7 +218,7 @@ object.
 It is a basic assumption of our data model that all Excel input is row
 oriented. (Column-wise defined data is still processable but with degraded
 adequateness and thus readability of the template code, see sample
-[columnWise](https://github.com/PeterVranken/comFramework/tree/main/excelExporter/trunk/samples/columnWise/).) A row is considered describing one data item and each cell of
+[columnWise](https://github.com/PeterVranken/comFramework/tree/main/excelExporter/samples/columnWise/).) A row is considered describing one data item and each cell of
 a row is considered describing one particular property of the item. The
 name of this property is the name of the column. The name of the column
 usually is the text content of the top most cell of the column but it can
