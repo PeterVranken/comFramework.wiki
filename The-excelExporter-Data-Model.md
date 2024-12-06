@@ -16,7 +16,7 @@ collections of those the application uses.
 
 Further reading of this text requires that you have read the
 [StringTemplate V4 manual](https://github.com/PeterVranken/comFramework/blob/main/excelExporter/doc/ST4-270115-0836-52.pdf) and understood the concepts of the template
-expressions, i.e. how to access fields and methods of Java objects and how
+expressions, i.e., how to access fields and methods of Java objects and how
 to use the iterations along collections.
 
 Basically, the documentation of the data model uses Javadoc. The filter is
@@ -35,7 +35,7 @@ reasons:
   the key-value relationship, where do the values come from, which keys
   to use
 - There are semantic relations between the configuration of the
-  application (i.e. the command line) and the data model. This relates to
+  application (i.e., the command line) and the data model. This relates to
   naming, sorting and grouping and can't reasonably be described in Javadoc
 
 This Wiki page tries to close the gaps.
@@ -83,14 +83,14 @@ meaning.
 # The skeleton of the data model
 
 This section describes the main path through the data model from top to
-bottom, i.e. from the input attribute of the StringTemplate V4 template
+bottom, i.e., from the input attribute of the StringTemplate V4 template
 expansion to the contents of the cells of the Excel input. Here, we
 restrict the description to the main elements of the data model and do not
 mention all their fields. We focus on statements like: "the workbook
 contains sheets" but don not mention the other properties of the workbook
 like name or file name of the Excel file. The details of all elements can
 be found in the UML diagrams in section [UML diagrams](#uml-diagrams) at
-the bottom of this page and in the [Javadoc](https://petervranken.github.io/comFramework/excelExporter/trunk/doc/dataModel/index.html?overview-summary.html) of the data model.
+the bottom of this page and in the [Javadoc](https://petervranken.github.io/comFramework/excelExporter/doc/dataModel/index.html?overview-summary.html) of the data model.
 
 ## From cluster to workbook
 
@@ -233,7 +233,7 @@ different fields to access the cell contents in different representations,
 among more as simple text, as number or as Boolean. Using the number
 representation would for example enable the use of the StringTemplate V4
 features to render numeric information in a particular, controlled way.
-The number could e.g. be rendered with a specific number of significant
+The number could, e.g., be rendered with a specific number of significant
 digits, as hexadecimal or whatsoever. Please refer to the
 [StringTemplate V4 manual](https://github.com/PeterVranken/comFramework/blob/main/excelExporter/doc/ST4-270115-0836-52.pdf) for details.
 
@@ -317,7 +317,7 @@ A specific but quite common use case of excelExporter is supported by some
 shortcuts. If in your application exactly one worksheet is parsed or if
 exactly one workbook is parsed or if a parsed workbook has exactly one
 parsed worksheet then the fields `theOnlyWorkbook` and `theOnlyWorksheet`
-become available, i.e. they are no longer `null` as otherwise. Both fields
+become available, i.e., they are no longer `null` as otherwise. Both fields
 are available in the context `Cluster` and `theOnlyWorksheet` is available
 in the context of any workbook. In the easiest case, where you parse one
 worksheet from a single Excel input file, your template could directly
@@ -394,9 +394,9 @@ Java class in the data model, which has the fields `Country` and
 solved by applying StringTemplate V4's interface to Java class `Map`. If
 `row` is a Java `Map` then the dot operator in `<row.prop>` no longer
 means the access of field `prop` of object `row` but a map lookup
-operation with key `prop`. We implement e.g. `RowObject` as a Java `Map`
+operation with key `prop`. We implement, e.g., `RowObject` as a Java `Map`
 and store all cells in the map. The cells are associated with their column
-title (i.e. the title is the key) and so will `<row.Country>` return the
+title (i.e., the title is the key) and so will `<row.Country>` return the
 cell object from column "Country".
 
 The map based design has been chosen because of the syntactic identity of
@@ -435,7 +435,7 @@ The most evident implication are name clashes. Any pseudo-field is a
 predefined map value, which occupies a particular key - the name under
 which it can be retrieved from the map. No other object of this name can
 be stored in the same map. Parsing would fail at that point. The object
-`ExcelWorkbook` has e.g. a pseudo-field `exists` and it would be impossible to
+`ExcelWorkbook` has, e.g., a pseudo-field `exists` and it would be impossible to
 parse and render the Excel input if there was a worksheet named "exists".
 excelExporter would report an error and terminate.
 
@@ -494,7 +494,7 @@ hand of the operator gets the key as attribute.
 Our Java `Map` class `ObjectMap` implements its pseudo-fields as
 predefined map values. However, the implementation ensures that the names
 of these pseudo-fields won't be returned by the StringTemplate V4 engine's
-map iteration. If you apply the map iteration e.g. to a workbook object
+map iteration. If you apply the map iteration, e.g., to a workbook object
 then you will get the names of all the parsed worksheets but you won't see
 the name of a pseudo-field like "excelFile".
 
@@ -529,7 +529,7 @@ not empty)". The second part of the condition makes the difference. In our
 data model play map objects an important role, which are existent as Java
 object (thus not `null`) but which do not have any stored key, value pair.
 The most prominent example is the group of row objects (Java class
-`RowObjectContainer`, e.g. the worksheet object), which doesn't have a
+`RowObjectContainer`, e.g., the worksheet object), which doesn't have a
 sub-group. As a map it is empty (sub-groups would be the stored values)
 but it still has its pseudo-fields, which - among more - give access to
 the row objects in the group. The typical expression from above would fail
