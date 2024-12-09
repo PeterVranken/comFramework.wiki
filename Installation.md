@@ -36,7 +36,7 @@ to build the sample integrations for deeper investigation.
 The sample integrations come along with the generated C source code. They
 are mainly meant as instructive sample code. An installation of tools is
 not required if this suffices, if there's no need or intention to alter
-the sample code and re-compile it.
+the sample code and re-compile it:
 
 The Arduino sample integrations comes along with source code and the
 compiled executable; you can immediately upload it to your Arduino Mega
@@ -65,8 +65,8 @@ Java binaries are not element of this repository. For running the
 installed tools, a Java 8 RTE suffices (and should be found on nearly any
 machine).
 
-If you don't have suitable Java binaries on your machine or if you are
-willing to build the tools from source code then a Java SDK of version 23
+If you don't have suitable Java binaries on your machine or if you want
+to build the tools from source code then a Java SDK of version 23
 or higher is recommended. The installation of an according Java system can
 be downloaded here <https://jdk.java.net/23/> (visited November 2024).
 

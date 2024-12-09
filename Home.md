@@ -24,11 +24,13 @@ database(s).
 
 ### The CAN interface
 
-The operational core of the [CAN interface](https://github.com/PeterVranken/comFramework/wiki/The-CAN-Interface) is a dispatcher engine that
-decouples the one or more interrupts, which are typically used by the CAN
-hardware driver for notification of send or receive events, from the
-application task(s); this makes the complete data processing at the
-application side safe, straightforward, race condition free programming.
+The operational core of the
+[CAN interface](https://github.com/PeterVranken/comFramework/wiki/The-CAN-Interface)
+is a dispatcher engine that decouples the one or more interrupts, which
+are typically used by the CAN hardware driver for notification of send or
+receive events, from the application task(s); this makes the complete data
+processing at the application side safe, straightforward, race condition
+free programming.
 
 The dispatcher implements a generic concept of events and notifications by
 callbacks. Among more, events can be interrupts from the hardware layer or
@@ -46,9 +48,11 @@ multi-threading architectures in a transparent and convenient way.
 
 ### The DBC code generator
 
-The code generator consists of an open source parser for CAN network
-database files (*_.dbc_ or DBC files) with connected general purpose code
-generator. The idea is most simple and most flexible:
+The
+[DBC code generator](https://petervranken.github.io/comFramework/codeGenerator/readMe.html)
+consists of an open source parser for CAN network database files (*_.dbc_
+or DBC files) with connected general purpose code generator. The idea is
+most simple and most flexible:
 
 The parser transforms the DBC files into an internal data representation,
 which holds all information about the network. This data structure is a
