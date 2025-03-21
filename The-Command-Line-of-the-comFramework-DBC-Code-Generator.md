@@ -153,6 +153,9 @@ frames would be ignored.
     given range (both boundaries are including) are added to the set of
     included frames. All frames with an ID not belonging to this set will
     be ignored during processing of the network database file.<p>
+      Note, this option doesn't discriminate between 11 Bit standard and
+    29 Bit extended IDs. It'll not be possible to selectively include
+    either standard or extended IDs in the number range 0..2047.<p>
       If no include condition is given (neither by this argument nor by
     `re-include-frame-name`) then all frames in the input file form the set
     of included frames.<p>
@@ -204,7 +207,7 @@ frames would be ignored.
       Code examples how to access a matching signal in the data model can be
     found in the Javadoc of field [`Pdu.specialSignalMap`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Pdu.html).<p>
       It is considered an error if several signals of a single frame would
-    match -- then the regular expression `re-special-signal` should be
+    match - then the regular expression `re-special-signal` should be
     refined.<p>
       This argument is used in the context of a bus definition and it opens
     the sub-context of a special signal request. It can be used
@@ -269,8 +272,8 @@ frames would be ignored.
       The generated output can be written into a standard console
     stream, too. Two file names are reserved to do so:
     
-        - stdout
-        - stderr
+        stdout
+        stderr
 
     If the output of the information rendering process is redirected
     to the console then you should raise the logging level to WARN
