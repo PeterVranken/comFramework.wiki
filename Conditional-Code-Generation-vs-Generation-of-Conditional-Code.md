@@ -16,31 +16,33 @@ Two techniques can be distinguished:
 The former technique is the better one as it means more meaningful, better
 readable code but it can not always be applied. The template engine has
 the restriction that only Boolean expressions can be used for conditional
-code generation. In StringTemplate V4, it's impossible to do a string comparison or to test the value of a numeric data
-element. It is easily possible to generate different code for received
-frames opposed to sent frames (in the data model the object *Frame* has the
-Boolean fields *isReceived* and *isSent*) but it is not directly possible to
-generate another specific behavior for a frame of 10 ms send period as
-for a frame of 100 ms period time.
+code generation. In StringTemplate V4, it's impossible to do a string
+comparison or to test the value of a numeric data element. It is easily
+possible to generate different code for received frames opposed to sent
+frames (in the data model the object *Frame* has the Boolean fields
+*isReceived* and *isSent*) but it is not directly possible to generate
+another specific behavior for a frame of 10 ms send period time as for a
+frame of 100 ms send period time.
 
 To a certain extend, the limitations of StringTemplate can be overcome by
 some special purpose fields in the data model, which evaluate numeric
-expressions or string comparison and return the result as Boolean, which
-can then be further used in normal conditional template expressions.
+expressions or do a string comparison and return the result as Boolean,
+which can then be further used in normal conditional template expressions.
 Unfortunately, this indirect way of doing makes templates hard to read and
 understand.
 
 Numeric expressions can be evaluated with field
-[`Info.calc`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.html#calc).
-The Javadoc contains an explanation and a few template code examples.
-Please note, the evaluation of expressions is restricted to integral
-numbers. There's no reasonable way to operate with floating point numbers.
+[`Info.calc`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.html#calc)
+of the data model. The Javadoc provides an explanation and a few template
+code examples. Please note, the evaluation of expressions is restricted to
+integral numbers. There's no reasonable way to operate with floating point
+numbers.
 
 String comparison can be done with field
-[`Info.str`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.html).
-The Javadoc of class
+[`Info.str`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.html)
+of the data model. The Javadoc of class
 [`Info.StringSupport`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.StringSupport.html)
-contains an explanation and a few template code examples.
+provides an explanation and a few template code examples.
 
 # Conditional code generation
 
@@ -65,24 +67,41 @@ switch(<Pdu.muxSelector.name>)
     default: assert(false); /* Invalid multiplexer switch value */
 }
 <else>
-    /* This PDU doesn't have multiplexed signals. No action needed here. */
+/* This PDU doesn't have multiplexed signals. No action needed here. */
 <endif>
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The presence of a data element is used with Java *Map* objects. A map may
-be queried for any key; the template engine returns a Boolean false if the
-map doesn't contain an entry for the key. In particular, this is used for
-attributes, please find a detailed discussion at
-[Attributes in the network database]. Furthermore, *Special Signals* are
-built on maps: In many environments all or most PDUs contain signals with
-a common name and meaning, e.g. a signal *CRC*, which contains a check sum
-or *SQC*, which contains a PDU sequence counter. The user can specify a
-list of those signals, which are identified by name during the parsing
-process. Each PDU, which has a signal of specified name (or name pattern)
-will have a map containing the *Signal* object. (The key is a
-user-specified identifier.) In the template it can easily be tested if the
-PDU has a specific special signal. Related handling code can be generated;
-all fields of the *Signal* object can directly be accessed to do so.
+The check for presence of a data element is often used with Java *Map*
+objects. A map may be queried for any key; the template engine returns
+null (i.e., Boolean false) if the map doesn't contain an entry for the
+key. Consequently, a map lookup can first be used in a conditional
+template expression and if not null then the same map lookup is applied to
+operate on the fetched data object:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<if(Pdu.specialSignalMap.checksum)>
+/* Signal <Pdu.specialSignalMap.checksum.name> contains the checksum
+   for Pdu <Pdu.name>. */
+<else>
+/* Pdu <Pdu.name> doesn't have a checksum. */
+<endif>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The support of *Special Signals* is implemented with maps: In many
+environments all or most PDUs contain signals with a common name and
+meaning, e.g., a signal *CRC*, which contains a checksum or *SQC*, which
+contains a PDU sequence counter. The user can specify a list of those
+signals, which are identified by name (or name pattern) during the parsing
+process. Each PDU, which has at least one such signal will have a map
+containing the *Signal* object. (The key is a user-specified identifier.)
+In the template it can easily be tested if the PDU has a specific special
+signal. Related handling code can be generated; all fields of the *Signal*
+object can directly be accessed to do so.
+
+The same technique is used for example for handling DBC attributes, please
+find a detailed discussion at Wiki page
+[How to access attributes in the network database](https://github.com/PeterVranken/comFramework/wiki/How-to-access-Attributes-in-the-Network-Database).
+
 
 
 # Generation of conditional code
