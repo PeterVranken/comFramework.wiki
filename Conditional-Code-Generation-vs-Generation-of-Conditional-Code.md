@@ -16,12 +16,31 @@ Two techniques can be distinguished:
 The former technique is the better one as it means more meaningful, better
 readable code but it can not always be applied. The template engine has
 the restriction that only Boolean expressions can be used for conditional
-code generation. It is e.g. impossible to test the value of a numeric data
+code generation. In StringTemplate V4, it's impossible to do a string comparison or to test the value of a numeric data
 element. It is easily possible to generate different code for received
 frames opposed to sent frames (in the data model the object *Frame* has the
 Boolean fields *isReceived* and *isSent*) but it is not directly possible to
 generate another specific behavior for a frame of 10 ms send period as
 for a frame of 100 ms period time.
+
+To a certain extend, the limitations of StringTemplate can be overcome by
+some special purpose fields in the data model, which evaluate numeric
+expressions or string comparison and return the result as Boolean, which
+can then be further used in normal conditional template expressions.
+Unfortunately, this indirect way of doing makes templates hard to read and
+understand.
+
+Numeric expressions can be evaluated with field
+[`Info.calc`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.html#calc).
+The Javadoc contains an explanation and a few template code examples.
+Please note, the evaluation of expressions is restricted to integral
+numbers. There's no reasonable way to operate with floating point numbers.
+
+String comparison can be done with field
+[`Info.str`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.html).
+The Javadoc of class
+[`Info.StringSupport`](https://petervranken.github.io/comFramework/codeGenerator/doc/dataModel/codeGenerator/dataModelListener/Info.StringSupport.html)
+contains an explanation and a few template code examples.
 
 # Conditional code generation
 
