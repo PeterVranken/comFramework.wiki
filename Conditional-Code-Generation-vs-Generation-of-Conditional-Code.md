@@ -98,8 +98,8 @@ In the template it can easily be tested if the PDU has a specific special
 signal. Related handling code can be generated; all fields of the *Signal*
 object can directly be accessed to do so.
 
-The same technique is used for example for handling DBC attributes, please
-find a detailed discussion at Wiki page
+The same technique is used for handling DBC attributes, please find a
+detailed discussion at Wiki page
 [How to access attributes in the network database](https://github.com/PeterVranken/comFramework/wiki/How-to-access-Attributes-in-the-Network-Database).
 
 
@@ -131,14 +131,13 @@ attribute is neither a Boolean nor an enumeration. For generating the
 frame send code we can use the following snippet of a template:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-extern uint8 tmpDataAry[8];
-pack_<frame.name>(tmpDataAry);
+uint8 frame_<frame.name>_dataAry[8];
 #if 5 \> <frame.attribMap.sendPeriod>
-sendFrameAt1ms(<frame.id>, tmpDataAry, <frame.size>);
+sendFrameAt1ms(<frame.id>, frame_<frame.name>_dataAry, <frame.size>);
 #elif 50 \> <frame.attribMap.sendPeriod>
-sendFrameAt10ms(<frame.id>, tmpDataAry, <frame.size>);
+sendFrameAt10ms(<frame.id>, frame_<frame.name>_dataAry, <frame.size>);
 #elif 150 \> <frame.attribMap.sendPeriod>
-sendFrameAt100ms(<frame.id>, tmpDataAry, <frame.size>);
+sendFrameAt100ms(<frame.id>, frame_<frame.name>_dataAry, <frame.size>);
 #else
 # error Unsupported frame period time <frame.attribMap.sendPeriod> <\\>
 encountered. Code extension required
@@ -150,26 +149,24 @@ to do. Here's a hypothetic example for two frames, *EngineTorque* with
 ID=127 and t=10 ms and *BatteryVoltage* with ID=678 and t=80 ms:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-extern uint8 tmpDataAry[8];
-pack_EngineTorque(tmpDataAry);
+uint8 frame_EngineTorque_DataAry[8];
 #if 5 > 10
-sendFrameAt1ms(127, tmpDataAry, 8);
+sendFrameAt1ms(127, frame_EngineTorque_DataAry, 8);
 #elif 50 > 10
-sendFrameAt10ms(127, tmpDataAry, 8);
+sendFrameAt10ms(127, frame_EngineTorque_DataAry, 8);
 #elif 150 > 10
-sendFrameAt100ms(127, tmpDataAry, 8);
+sendFrameAt100ms(127, frame_EngineTorque_DataAry, 8);
 #else
 # error Unsupported frame period time 10 encountered. Code extension required
 #endif
 
-extern uint8 tmpDataAry[8];
-pack_BatteryVoltage(tmpDataAry);
+uint8 frame_BatteryVoltage_DataAry[8];
 #if 5 > 80
-sendFrameAt1ms(678, tmpDataAry, 6);
+sendFrameAt1ms(678, frame_BatteryVoltage_DataAry, 6);
 #elif 50 > 80
-sendFrameAt10ms(678, tmpDataAry, 6);
+sendFrameAt10ms(678, frame_BatteryVoltage_DataAry, 6);
 #elif 150 > 80
-sendFrameAt100ms(678, tmpDataAry, 6);
+sendFrameAt100ms(678, frame_BatteryVoltage_DataAry, 6);
 #else
 # error Unsupported frame period time 80 encountered. Code extension required
 #endif
